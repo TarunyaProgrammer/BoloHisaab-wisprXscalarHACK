@@ -6,6 +6,7 @@ import { animate, stagger } from 'animejs';
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   FileText,
   Mic,
   ShieldCheck,
@@ -13,6 +14,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
+import { IndiaVoiceMap } from '../components/IndiaVoiceMap';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,19 +22,19 @@ const VOICE_SAMPLES = [
   {
     id: 'mandi',
     phrase: '“Ramesh ji ko paanch kilo pyaaz aur do kilo tamatar ka bill bana do”',
-    tag: 'Sabzi Mandi Bill · 3.1s',
+    tag: 'Sabzi Mandi · 3.1s',
     result: 'Ramesh Ji · 5 kg Onion + 2 kg Tomato · ₹340 · PDF & UPI Ready',
   },
   {
     id: 'invoice',
     phrase: '“Gupta Enterprises ke liye paanch ceiling fan ka invoice bana do”',
-    tag: 'GST Invoice Drafted · 4.2s',
+    tag: 'Electricals · 4.2s',
     result: 'Gupta Enterprises · 5 × 1200mm Ceiling Fan · ₹11,800 (incl. 18% GST)',
   },
   {
     id: 'udhaar',
     phrase: '“Sharma Hardware ka kitna udhaar baaki hai?”',
-    tag: 'Instant Udhaar Lookup · 1.1s',
+    tag: 'Udhaar Lookup · 1.1s',
     result: 'Sharma Hardware · Billed ₹35,400 · Received ₹23,600 · Due ₹11,800',
   },
 ];
@@ -75,18 +77,17 @@ export function Landing() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 24,
+        y: 20,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.7,
         stagger: 0.08,
         ease: 'power3.out',
       });
 
-      gsap.from('.hero-phone-enter', {
-        y: 26,
-        scale: 0.96,
+      gsap.from('.hero-map-enter', {
+        scale: 0.95,
         opacity: 0,
-        duration: 0.9,
+        duration: 0.85,
         ease: 'power3.out',
       });
 
@@ -94,14 +95,14 @@ export function Landing() {
         const items = band.querySelectorAll('.gsap-band-item');
         if (items.length === 0) return;
         gsap.from(items, {
-          y: 28,
+          y: 24,
           opacity: 0,
-          duration: 0.7,
+          duration: 0.65,
           stagger: 0.1,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: band,
-            start: 'top 82%',
+            start: 'top 84%',
             once: true,
           },
         });
@@ -113,7 +114,7 @@ export function Landing() {
       msme: 63,
       secs: 12,
       saved: 90,
-      duration: 1500,
+      duration: 1400,
       ease: 'outExpo',
       onUpdate: () => {
         const elMsme = document.getElementById('stat-msme');
@@ -141,20 +142,19 @@ export function Landing() {
 
   return (
     <div ref={rootRef} className="min-h-screen w-full bg-[#FFFFFF] text-[var(--text-primary)] overflow-x-hidden">
-      {/* ── BAND 1: Patriotic "Built for India, by India" Full-Bleed Hero ───── */}
-      <section className="relative w-full overflow-hidden bg-[#081210] text-white rounded-b-[32px] lg:rounded-b-[44px]">
-        {/* Atmospheric emerald + subtle saffron/blue glow */}
+      {/* ── 100vw × 100vh PATRIOTIC HERO ────────────────────────────────────── */}
+      <section className="relative w-screen min-h-screen lg:h-screen flex flex-col justify-between overflow-hidden bg-[#081210] text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 74% 42%, rgba(16, 185, 129, 0.20) 0%, rgba(251, 191, 36, 0.08) 38%, transparent 66%), radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.14) 0%, transparent 50%)',
+              'radial-gradient(circle at 72% 48%, rgba(16, 185, 129, 0.20) 0%, rgba(251, 191, 36, 0.06) 40%, transparent 68%), radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.14) 0%, transparent 48%)',
           }}
         />
 
-        {/* Full-Width Top Navigation */}
-        <header className="relative z-20 mx-auto max-w-[1440px] w-full px-6 lg:px-14 py-5 flex items-center justify-between">
+        {/* Top Navigation */}
+        <header className="relative z-20 mx-auto max-w-[1440px] w-full px-6 lg:px-14 pt-5 pb-2 flex items-center justify-between">
           <div className="flex items-center gap-2.5 select-none">
             <svg className="h-7 w-7 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <rect width="64" height="64" rx="14" fill="#FFFFFF" fillOpacity="0.12" />
@@ -169,31 +169,30 @@ export function Landing() {
           </div>
 
           <nav className="flex items-center gap-6 text-xs font-medium text-white/75">
+            <a href="#voice-demo" className="hidden md:inline hover:text-white transition">
+              Voice Demo
+            </a>
             <a href="#mandi-bridge" className="hidden md:inline hover:text-white transition">
               Sabzi to Hi-Fi
             </a>
-            <a href="#survey" className="hidden md:inline hover:text-white transition">
-              Voices of India
-            </a>
             <a href="#stories" className="hidden md:inline hover:text-white transition">
-              Shopkeepers
+              Voices of India
             </a>
             <a href="#pricing" className="hidden md:inline hover:text-white transition">
               Pricing
             </a>
             <Link
               to="/login"
-              className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-[#111111] transition hover:bg-[#E9D5FF]"
+              className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#E9D5FF]"
             >
               View Demo
             </Link>
           </nav>
         </header>
 
-        {/* Hero Split: Left Copy & KPIs | Right Glowing Dotted India Map */}
-        <div className="relative z-10 mx-auto max-w-[1440px] w-full px-6 lg:px-14 pt-6 pb-14 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
-          <div className="lg:col-span-6 space-y-6">
-            {/* Subtle Tricolour Built for India Pill */}
+        {/* Center Hero Split */}
+        <div className="relative z-10 mx-auto max-w-[1440px] w-full px-6 lg:px-14 my-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+          <div className="lg:col-span-6 space-y-5">
             <div className="hero-stagger inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-semibold text-white">
               <span className="inline-flex h-2 w-5 overflow-hidden rounded-sm">
                 <span className="flex-1 bg-[#FF9933]" />
@@ -203,12 +202,12 @@ export function Landing() {
               <span>Built for India, by India · Voice-First Accounting</span>
             </div>
 
-            <h1 className="hero-stagger font-editorial text-3xl sm:text-4xl xl:text-[48px] font-bold tracking-[-0.03em] leading-[1.08] text-white">
+            <h1 className="hero-stagger font-editorial text-3xl sm:text-5xl xl:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-white">
               India has a billion voices.{' '}
               <span className="block text-[#D8B4FE]">Hisaab built for them.</span>
             </h1>
 
-            <p className="hero-stagger max-w-xl text-base leading-relaxed text-white/75">
+            <p className="hero-stagger max-w-xl text-sm sm:text-base leading-relaxed text-white/75">
               Connecting every sabzi mandi stall, kirana counter, and hardware store across
               Bharat to hi-fi digital finance. Speak naturally in Hindi or Hinglish —
               generate GST invoices, PDFs, and track every rupee of{' '}
@@ -218,24 +217,23 @@ export function Landing() {
             <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#E9D5FF] px-6 py-3.5 text-xs font-semibold text-[#111111] transition hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#E9D5FF] px-6 py-3 text-xs font-semibold text-[#111111] transition hover:bg-white"
               >
                 <span>Go to workspace</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/invoice"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 text-xs font-semibold text-white transition hover:bg-white/15"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-xs font-semibold text-white transition hover:bg-white/15"
               >
                 <Mic className="h-4 w-4 text-[#4ADE80]" />
                 <span>Try Voice Assistant</span>
               </Link>
             </div>
 
-            {/* 3 Animated Hero Metrics */}
-            <div className="hero-stagger grid grid-cols-3 gap-6 border-t border-white/10 pt-7">
+            <div className="hero-stagger grid grid-cols-3 gap-6 border-t border-white/10 pt-5 max-w-lg">
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] text-white/55 mb-1">
+                <div className="flex items-center gap-1.5 text-[10px] text-white/55 mb-1">
                   <Store className="h-3.5 w-3.5 text-[#FBBF24]" />
                   <span>BHARAT MSMEs</span>
                 </div>
@@ -246,7 +244,7 @@ export function Landing() {
               </div>
 
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] text-white/55 mb-1">
+                <div className="flex items-center gap-1.5 text-[10px] text-white/55 mb-1">
                   <FileText className="h-3.5 w-3.5 text-[#4ADE80]" />
                   <span>VOICE TO PDF</span>
                 </div>
@@ -257,7 +255,7 @@ export function Landing() {
               </div>
 
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] text-white/55 mb-1">
+                <div className="flex items-center gap-1.5 text-[10px] text-white/55 mb-1">
                   <TrendingUp className="h-3.5 w-3.5 text-[#D8B4FE]" />
                   <span>TIME SAVED</span>
                 </div>
@@ -269,163 +267,111 @@ export function Landing() {
             </div>
           </div>
 
-          {/* Right: Accurate Dotted Map of India with Anchored City Pins */}
-          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[400px] lg:min-h-[470px]">
-            <div className="hero-phone-enter relative w-full max-w-[420px]">
-              <svg
-                viewBox="0 0 400 440"
-                className="w-full h-auto"
-                aria-label="Dotted map of India connecting local voices"
-              >
-                <defs>
-                  <pattern
-                    id="hero-india-dots"
-                    x="0"
-                    y="0"
-                    width="7"
-                    height="7"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <circle cx="2.5" cy="2.5" r="1.25" fill="#34D399" fillOpacity="0.52" />
-                  </pattern>
-                  <radialGradient id="india-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
+          {/* Right: Geographically Accurate Dotted India Map */}
+          <div className="lg:col-span-6 hero-map-enter">
+            <IndiaVoiceMap />
+          </div>
+        </div>
 
-                <circle cx="200" cy="220" r="190" fill="url(#india-glow)" />
+        {/* Bottom Scroll Cue */}
+        <div className="relative z-20 pb-5 flex justify-center">
+          <a
+            href="#voice-demo"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/55 hover:text-white transition"
+          >
+            <span>See how a sabzi vendor bills in 10 seconds</span>
+            <ChevronDown className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </section>
 
-                {/* Detailed recognizable silhouette of India */}
-                <path
-                  d="M150,24 L168,18 L184,26 L196,22 L208,32 L198,48 L192,64 L206,78 L212,96 L232,110 L256,120 L282,126 L300,122 L314,114 L328,118 L342,108 L356,116 L354,132 L342,146 L336,162 L322,172 L314,158 L302,152 L292,164 L282,152 L268,158 L266,180 L252,198 L244,218 L226,238 L210,256 L194,274 L182,302 L176,332 L166,364 L152,396 L142,410 L132,394 L122,364 L112,332 L104,296 L96,262 L88,232 L72,218 L52,206 L44,190 L58,176 L46,162 L62,152 L82,154 L94,136 L106,118 L108,98 L122,82 L130,62 L134,42 Z"
-                  fill="url(#hero-india-dots)"
-                  stroke="#34D399"
-                  strokeOpacity="0.32"
-                  strokeWidth="1.2"
-                  strokeLinejoin="round"
-                />
+      {/* ── UNIFIED NARRATIVE 1: Interactive Voice Demo + 3D Phone ──────────── */}
+      <section id="voice-demo" className="w-full bg-white py-20 border-b border-[var(--border-hairline)]">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-12">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
+                  01 · Speak Your Language
+                </div>
+                <h2 className="font-editorial text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">
+                  Tap a real dukaan command to see how fast it works
+                </h2>
+              </div>
 
-                {/* Golden city nodes across India */}
-                {[
-                  [138, 86],   // Amritsar
-                  [156, 114],  // Delhi
-                  [128, 134],  // Jaipur
-                  [92, 184],   // Surat / Ahmedabad
-                  [104, 224],  // Mumbai
-                  [150, 206],  // Indore / Bhopal
-                  [228, 176],  // Kolkata
-                  [164, 258],  // Hyderabad
-                  [142, 316],  // Bengaluru
-                  [174, 326],  // Chennai
-                  [134, 366],  // Kochi
-                ].map(([cx, cy], idx) => (
-                  <g key={idx}>
-                    <circle cx={cx} cy={cy} r="7" fill="#FBBF24" fillOpacity="0.22" />
-                    <circle cx={cx} cy={cy} r="2.6" fill="#FDE68A" />
-                  </g>
+              <div className="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[var(--bg-base)] border border-[var(--border-hairline)]">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <span
+                    key={i}
+                    className="anime-eq-bar w-1 h-4 rounded-full bg-[var(--brand)] origin-center"
+                  />
                 ))}
-              </svg>
-
-              {/* Anchored Greeting Pin: Amritsar */}
-              <div className="absolute top-[11%] left-[12%] rounded-xl bg-white px-3 py-1.5 text-center shadow-xl">
-                <div className="text-xs font-bold text-[#111111]">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</div>
-                <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
-                  AMRITSAR · PUNJABI
-                </div>
-              </div>
-
-              {/* Anchored Greeting Pin: Delhi */}
-              <div className="absolute top-[22%] left-[44%] rounded-xl bg-white px-3 py-1.5 text-center shadow-xl">
-                <div className="text-xs font-bold text-[#111111]">नमस्ते</div>
-                <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
-                  DELHI · HINDI
-                </div>
-              </div>
-
-              {/* Anchored Greeting Pin: Bengaluru */}
-              <div className="absolute bottom-[16%] left-[21%] rounded-xl bg-white px-3 py-1.5 text-center shadow-xl">
-                <div className="text-xs font-bold text-[#111111]">ನಮಸ್ಕಾರ</div>
-                <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
-                  BENGALURU · KANNADA
-                </div>
+                <span className="ml-2 text-[11px] font-medium text-[var(--text-secondary)]">
+                  hi-IN Live
+                </span>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── BAND 2: Full-Bleed Dark Interactive Voice Simulator ─────────────── */}
-      <section className="w-full bg-[#0B1120] text-white py-16 lg:py-20">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#60A5FA]">
-                Interactive Voice Engine
-              </div>
-              <h2 className="font-editorial text-3xl sm:text-4xl text-white mt-1">
-                Tap a real dukaan command to see how fast it works
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/10 border border-white/15">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <span
-                  key={i}
-                  className="anime-eq-bar w-1 h-4 rounded-full bg-[#60A5FA] origin-center"
-                />
+            <div className="space-y-3">
+              {VOICE_SAMPLES.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveSample(idx)}
+                  className={`w-full rounded-2xl border p-4 text-left transition flex flex-wrap items-center justify-between gap-3 ${
+                    activeSample === idx
+                      ? 'border-[var(--brand)] bg-[#F8FAFF] shadow-[0_6px_20px_rgba(37,99,235,0.08)]'
+                      : 'border-[var(--border-hairline)] bg-white hover:bg-[var(--bg-base)]'
+                  }`}
+                >
+                  <div>
+                    <div className="text-[11px] font-semibold text-[var(--brand)]">
+                      {item.tag}
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-[var(--text-primary)]">
+                      {item.phrase}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className={`h-4 w-4 shrink-0 transition ${
+                      activeSample === idx ? 'text-[var(--brand)] translate-x-0.5' : 'text-[var(--text-muted)]'
+                    }`}
+                  />
+                </button>
               ))}
-              <span className="ml-2 text-[11px] font-medium text-white/80">
-                hi-IN Live
-              </span>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {VOICE_SAMPLES.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveSample(idx)}
-                className={`rounded-2xl border p-5 text-left transition ${
-                  activeSample === idx
-                    ? 'border-[#3B82F6] bg-white/10 shadow-[0_0_0_1px_rgba(59,130,246,0.4)]'
-                    : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
-                }`}
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--pastel-green-bdr)] bg-[var(--pastel-green-bg)] px-5 py-4">
+              <div className="text-xs sm:text-sm text-[var(--pastel-green-text)]">
+                <span className="font-semibold">Instant Output: </span>
+                <span className="font-mono-nums">{sample.result}</span>
+              </div>
+              <Link
+                to="/invoice"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--pastel-green-text)] hover:underline"
               >
-                <div className="text-[11px] font-semibold text-[#60A5FA]">
-                  {item.tag}
-                </div>
-                <p className="mt-2 text-sm font-medium text-white/95 leading-relaxed">
-                  {item.phrase}
-                </p>
-              </button>
-            ))}
+                <span>Speak this live</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-            <div className="text-sm text-[#4ADE80]">
-              <span className="font-semibold">Instant Output: </span>
-              <span className="font-mono-nums text-white">{sample.result}</span>
-            </div>
-            <Link
-              to="/invoice"
-              className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition"
-            >
-              <span>Speak this yourself</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+          <div className="lg:col-span-5 flex justify-center">
+            <img
+              src="/images/hero-3d-phone.png"
+              alt="BoloHisaab 3D Voice Invoicing Mobile View"
+              className="w-full max-w-[380px] object-contain drop-shadow-[0_24px_48px_rgba(15,23,42,0.16)] select-none"
+            />
           </div>
         </div>
       </section>
 
-      {/* ── BAND 3: Full-Bleed Sabzi Mandi -> Hi-Fi Continuous Split ────────── */}
+      {/* ── UNIFIED NARRATIVE 2: Sabzi Mandi -> Hi-Fi Continuous Split ──────── */}
       <section
         id="mandi-bridge"
-        className="gsap-band w-full bg-gradient-to-b from-[#F8FAFC] to-[#FFFFFF] border-b border-[var(--border-hairline)]"
+        className="gsap-band w-full bg-[#F7F8F6] border-b border-[var(--border-hairline)]"
       >
         <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Full-height documentary photograph on the left */}
           <div className="gsap-band-item lg:col-span-6 relative min-h-[380px] lg:min-h-[540px]">
             <img
               src="/images/shop-sabzi.jpg"
@@ -434,11 +380,11 @@ export function Landing() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-end p-8 lg:p-12"
+              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex items-end p-8 lg:p-12"
             >
               <div className="text-white space-y-1.5 max-w-md">
                 <span className="inline-block rounded-full bg-white/20 backdrop-blur-md px-3 py-0.5 text-[11px] font-semibold">
-                  01 · MANDI REALITY
+                  02 · MANDI TO HI-FI
                 </span>
                 <p className="font-editorial text-2xl">
                   “Ramesh ji ko 5 kilo pyaaz aur 2 kilo tamatar ka hisaab likh do”
@@ -450,7 +396,6 @@ export function Landing() {
             </div>
           </div>
 
-          {/* Connected Hi-Fi Transformation on the right */}
           <div className="gsap-band-item lg:col-span-6 px-6 lg:px-14 py-14 lg:py-20 flex flex-col justify-center space-y-7">
             <div className="space-y-3">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
@@ -496,12 +441,12 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── BAND 4: Automatic Moving Photo + Voice Survey Slider ─────────────── */}
-      <section id="survey" className="w-full bg-[#EFF6FF] py-16 lg:py-20 overflow-hidden">
+      {/* ── UNIFIED NARRATIVE 3: Auto-Moving Shopkeeper & Survey Slider ─────── */}
+      <section id="stories" className="w-full bg-white py-20 border-b border-[var(--border-hairline)] overflow-hidden">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-14 mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
-              Field Discovery · 120+ Local Sellers Interviewed
+              03 · Field Discovery · 120+ Local Sellers Interviewed
             </div>
             <h2 className="font-editorial text-3xl sm:text-4xl text-[var(--text-primary)]">
               Why local-language voice wins across every Indian market.
@@ -512,13 +457,12 @@ export function Landing() {
           </p>
         </div>
 
-        {/* Seamless infinite auto-moving slider */}
         <div className="relative w-full overflow-hidden">
           <div className="animate-marquee gap-6 px-3">
             {[...SLIDER_CARDS, ...SLIDER_CARDS].map((card, i) => (
               <div
                 key={`${card.sector}-${i}`}
-                className="w-[330px] sm:w-[390px] shrink-0 rounded-2xl border border-[var(--border-hairline)] bg-white overflow-hidden shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col"
+                className="w-[330px] sm:w-[390px] shrink-0 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-base)] overflow-hidden flex flex-col"
               >
                 <div className="relative h-52 w-full overflow-hidden">
                   <img
@@ -533,7 +477,7 @@ export function Landing() {
                     {card.stat} agree
                   </div>
                 </div>
-                <div className="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
+                <div className="p-5 space-y-2.5 flex-1 flex flex-col justify-between bg-white">
                   <p className="text-xs font-semibold text-[var(--text-primary)] leading-relaxed">
                     {card.insight}
                   </p>
@@ -547,63 +491,8 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── BAND 5: Full-Width Shopkeeper Stories (No Boxed Cards) ──────────── */}
-      <section id="stories" className="gsap-band w-full border-b border-[var(--border-hairline)] bg-white">
-        <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
-          <div className="gsap-band-item grid grid-cols-1 sm:grid-cols-5 items-stretch">
-            <img
-              src="/images/shop-electrical.jpg"
-              alt="Indian electrical and hardware store owner"
-              className="sm:col-span-2 h-64 sm:h-full w-full object-cover"
-            />
-            <div className="sm:col-span-3 p-8 lg:p-10 flex flex-col justify-between space-y-4">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
-                  Hardware &amp; Electricals
-                </span>
-                <h3 className="mt-2 font-editorial text-2xl text-[var(--text-primary)]">
-                  “My staff bills 3× faster during evening rush.”
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  Instead of hunting through 400 fan &amp; switch SKUs, Rajesh speaks the
-                  order aloud. Prices come straight from the catalogue — zero undercharging.
-                </p>
-              </div>
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                Gupta Electricals · Sadar Bazar, New Delhi
-              </div>
-            </div>
-          </div>
-
-          <div className="gsap-band-item grid grid-cols-1 sm:grid-cols-5 items-stretch">
-            <img
-              src="/images/shop-kirana.jpg"
-              alt="Indian neighbourhood provision store owner"
-              className="sm:col-span-2 h-64 sm:h-full w-full object-cover"
-            />
-            <div className="sm:col-span-3 p-8 lg:p-10 flex flex-col justify-between space-y-4">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#D97706]">
-                  Kirana &amp; General Trade
-                </span>
-                <h3 className="mt-2 font-editorial text-2xl text-[var(--text-primary)]">
-                  “Zero forgotten udhaar at the end of the month.”
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  Every partial UPI or cash payment is linked directly to the customer&apos;s
-                  invoice ledger, so outstanding dues are visible in one glance.
-                </p>
-              </div>
-              <div className="text-[11px] font-medium text-[var(--text-muted)]">
-                Anand Provision Store · Indore, Madhya Pradesh
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── BAND 6: Why Deterministic AI Matters ────────────────────────────── */}
-      <section className="gsap-band w-full bg-[#F8FAFC] py-16 lg:py-20 border-b border-[var(--border-hairline)]">
+      {/* ── UNIFIED NARRATIVE 4: Deterministic Trust Pillars ────────────────── */}
+      <section className="gsap-band w-full bg-[#F7F8F6] py-16 border-b border-[var(--border-hairline)]">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-14 grid grid-cols-1 md:grid-cols-3 gap-10">
           <div className="gsap-band-item space-y-2.5">
             <Mic className="h-5 w-5 text-[var(--brand)]" />
@@ -641,12 +530,12 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── BAND 7: Two-Plan Pricing (Free Counter vs ₹299 Multi-Counter) ───── */}
+      {/* ── UNIFIED NARRATIVE 5: Two-Plan Pricing ───────────────────────────── */}
       <section id="pricing" className="gsap-band w-full bg-white py-20">
         <div className="mx-auto max-w-5xl px-6 lg:px-10 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
-              Simple Pricing · Less than ₹10/day
+              04 · Simple Pricing · Less than ₹10/day
             </div>
             <h2 className="font-editorial text-3xl sm:text-4xl text-[var(--text-primary)]">
               Start free at one counter. Scale to your whole shop.
@@ -658,7 +547,6 @@ export function Landing() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
-            {/* Plan 1: Free Version */}
             <div className="gsap-band-item rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-base)] p-8 flex flex-col justify-between space-y-7">
               <div className="space-y-4">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
@@ -693,7 +581,6 @@ export function Landing() {
               </Link>
             </div>
 
-            {/* Plan 2: ₹299 Multi-Counter Pro */}
             <div className="gsap-band-item relative rounded-2xl border-2 border-[var(--brand)] bg-white p-8 shadow-[0_20px_50px_rgba(37,99,235,0.12)] flex flex-col justify-between space-y-7">
               <span className="absolute -top-3.5 left-8 rounded-full bg-[var(--brand)] px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                 Multi-Counter Pro · Most Popular
@@ -737,7 +624,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── BAND 8: Clean Patriotic Footer with Illustrated India Lineup ────── */}
+      {/* ── FOOTER: Grounded Dark #081210 with Illustrated Indian Lineup ────── */}
       <footer className="w-full bg-[#081210] text-white pt-14 pb-0 border-t border-white/10 overflow-hidden">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6 pb-10">
           <div className="space-y-2">
@@ -768,7 +655,6 @@ export function Landing() {
           </div>
         </div>
 
-        {/* Illustrated Indian Voices Strip */}
         <div className="mx-auto max-w-[1280px] px-4 flex justify-center">
           <img
             src="/images/footer-india-people.png"
