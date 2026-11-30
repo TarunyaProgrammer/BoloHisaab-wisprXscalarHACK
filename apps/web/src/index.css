@@ -1,0 +1,165 @@
+/* ============================================================
+   BoloHisaab — Global Styles
+   ============================================================ */
+
+/* 1. Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. CSS Custom Properties */
+:root {
+  --bg-base:     hsl(222, 20%, 7%);
+  --bg-elevated: hsl(222, 18%, 11%);
+  --bg-card:     hsl(222, 16%, 14%);
+  --bg-input:    hsl(222, 14%, 17%);
+
+  --brand:       hsl(36, 95%, 55%);
+  --brand-dim:   hsl(36, 70%, 42%);
+  --brand-glow:  hsl(36, 100%, 65%);
+
+  --success:     hsl(142, 60%, 48%);
+  --warning:     hsl(45, 92%, 55%);
+  --error:       hsl(0, 72%, 55%);
+
+  --text-primary:   hsl(222, 15%, 92%);
+  --text-secondary: hsl(222, 10%, 60%);
+  --text-muted:     hsl(222, 8%, 40%);
+
+  --mic-idle:       hsl(222, 10%, 40%);
+  --mic-listening:  hsl(0, 80%, 60%);
+  --mic-processing: hsl(36, 95%, 55%);
+  --mic-speaking:   hsl(210, 80%, 60%);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+/* 3. Global Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 4. Body defaults */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(222, 14%, 25%);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(222, 14%, 35%);
+}
+
+/* 5. Keyframe animations */
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0px hsl(0 80% 60% / 0.6); }
+  50%       { box-shadow: 0 0 0 20px hsl(0 80% 60% / 0); }
+}
+
+@keyframes mic-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mic-breathe {
+  0%, 100% { box-shadow: 0 0 0 0px hsl(210 80% 60% / 0.5); }
+  50%       { box-shadow: 0 0 0 16px hsl(210 80% 60% / 0); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* 6. Utility classes */
+.font-mono-nums {
+  font-family: 'Space Grotesk', ui-monospace, monospace;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.25s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.2s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(222, 16%, 14%) 0%,
+    hsl(222, 16%, 20%) 50%,
+    hsl(222, 16%, 14%) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background-color: hsl(36, 95%, 55%, 0.3);
+  color: var(--text-primary);
+}
+
+/* Link defaults */
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--brand-glow);
+}

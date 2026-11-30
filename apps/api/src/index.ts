@@ -1,0 +1,52 @@
+import 'dotenv/config';
+import express, { type Request, type Response, type NextFunction } from 'express';
+import cors from 'cors';
+import { createIntentService } from './services/intent/index.ts';
+import { createIntentRouter } from './routes/intent.ts';
+import customersRouter from './routes/customers.ts';
+import productsRouter from './routes/products.ts';
+import invoicesRouter from './routes/invoices.ts';
+
+const app = express();
+const port = Number(process.env.PORT ?? 3001);
+const intentService = createIntentService();
+
+app.use(
+  cors({
+    origin: ['http://localhost:5173', 'http://localhost:80', 'http://localhost'],
+    credentials: true,
+  }),
+);
+app.use(express.json());
+
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    mode: intentService.mode,
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.use('/api/intent', createIntentRouter(intentService));
+app.use('/api/customers', customersRouter);
+app.use('/api/products', productsRouter);
+app.use('/api/invoices', invoicesRouter);
+
+interface HttpError extends Error {
+  statusCode?: number;
+}
+
+app.use((err: HttpError, _req: Request, res: Response, _next: NextFunction) => {
+  const status = err.statusCode ?? 500;
+  if (status >= 500) {
+    console.error('[api error]', err);
+  }
+  res.status(status).json({
+    error: err.message || 'Internal server error',
+  });
+});
+
+app.listen(port, () => {
+  console.log(`🚀 BoloHisaab API running on port ${port}`);
+  console.log(`🤖 Intent mode: ${intentService.mode}`);
+});
