@@ -15,6 +15,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { IndiaVoiceMap } from '../components/IndiaVoiceMap';
+import { IndianVoicesLineup } from '../components/IndianVoicesLineup';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -656,11 +657,7 @@ export function Landing() {
         </div>
 
         <div className="mx-auto max-w-[1280px] px-4 flex justify-center">
-          <img
-            src="/images/footer-india-people.png"
-            alt="Diverse Indian shopkeepers and citizens"
-            className="w-full max-w-5xl h-auto object-contain select-none"
-          />
+          <IndianVoicesLineup />
         </div>
       </footer>
     </div>
