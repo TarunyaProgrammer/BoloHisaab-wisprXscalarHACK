@@ -624,34 +624,76 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── FOOTER: Clean Grounded #0B1D16 Bharat Footer ────────────────────── */}
-      <footer className="w-full bg-[#0B1D16] text-white py-14 border-t border-white/10">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="font-editorial text-xl font-bold tracking-tight text-white">
-                BoloHisaab
-              </span>
-              <span className="text-xs text-white/50">· Built for India, by India</span>
+      {/* ── FOOTER: Rounded Emerald CTA Card + Clean 3-Column Brand Bar ────── */}
+      <footer className="w-full bg-[#F7F8F6] pt-6 pb-10 px-4 sm:px-6 lg:px-10 border-t border-[var(--border-hairline)]">
+        <div className="mx-auto max-w-[1440px] space-y-10">
+          {/* Large Rounded Full-Bleed CTA Card */}
+          <div className="relative overflow-hidden rounded-[28px] bg-[#0B1D16] px-6 py-20 sm:py-24 text-center text-white">
+            <img
+              src="/images/shop-sabzi.jpg"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.28) 0%, rgba(11, 29, 22, 0.88) 70%, #0B1D16 100%)',
+              }}
+            />
+
+            <div className="relative z-10 mx-auto max-w-2xl space-y-6">
+              <h2 className="font-editorial text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[0.98] text-white">
+                Let&apos;s talk
+                <br />
+                hisaab.
+              </h2>
+
+              <p className="mx-auto max-w-sm text-[11px] font-semibold uppercase tracking-[0.14em] leading-relaxed text-white/80">
+                Mandi counters, kirana stores, or multi-shop setups. Speak in your own language.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <Link
+                  to="/invoice"
+                  className="rounded-full bg-white px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-[#0F766E] shadow-sm transition hover:bg-[#F0FDFA]"
+                >
+                  Try Voice Demo
+                </Link>
+                <Link
+                  to="/login"
+                  className="rounded-full border border-white/45 px-6 py-3 text-[11px] font-bold uppercase tracking-wider text-white transition hover:bg-white/10"
+                >
+                  Open Workspace
+                </Link>
+              </div>
             </div>
-            <p className="text-xs text-white/65 max-w-md">
-              Empowering 63M+ sabzi vendors, kirana stores, and local retailers with voice-first GST &amp; udhaar accounting.
-            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/invoice"
-              className="rounded-xl border border-white/20 px-5 py-3 text-xs font-semibold text-white transition hover:bg-white/10"
-            >
-              Try Voice Assistant
-            </Link>
-            <Link
-              to="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 text-xs font-semibold text-[#0B1D16] transition hover:bg-[#34D399]"
-            >
-              <span>Go to workspace</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+
+          {/* 3-Column Bottom Brand Bar */}
+          <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-6 px-2 text-[11px] font-mono-nums uppercase tracking-[0.1em] text-[#0F766E]">
+            <div className="space-y-1 text-center md:text-left">
+              <div>Sadar Bazar, New Delhi</div>
+              <div>Built for India, by India</div>
+              <div className="pt-1 text-[#0B1D16] font-semibold">Bolo, Hisaab Karo</div>
+            </div>
+
+            <div className="flex flex-col items-center justify-center gap-1.5">
+              <div className="font-editorial text-2xl sm:text-3xl font-bold tracking-tight normal-case text-[#0B1D16]">
+                BoloHisaab
+              </div>
+              <span className="text-[10px] tracking-[0.2em] text-[#0F766E]">
+                VOICE-FIRST ACCOUNTING
+              </span>
+            </div>
+
+            <div className="space-y-1 text-center md:text-right">
+              <div>hello@bolohisaab.in</div>
+              <div>Hindi · Hinglish · English</div>
+              <div className="pt-1 text-[#0B1D16] font-semibold">63M+ Indian MSMEs</div>
+            </div>
           </div>
         </div>
       </footer>
