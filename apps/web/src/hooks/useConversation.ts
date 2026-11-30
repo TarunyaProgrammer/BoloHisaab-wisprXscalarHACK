@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { ConversationState, InvoiceDraft } from '@shared/index';
+import type { ConversationState, InvoiceDraft, ParsedIntentItem } from '@shared/index';
 import { api } from '../api/client';
 import { createSTTProvider, createTTSProvider } from '../providers/speech';
 import type { SpeechToTextProvider, TextToSpeechProvider } from '../providers/speech';
@@ -54,6 +54,8 @@ export function useConversation(): ConversationHookReturn {
 
   // Keep mutable ref to current interim user turn id so we can update it
   const interimTurnId = useRef<string | null>(null);
+  const pendingCustomerRef = useRef<string | undefined>(undefined);
+  const pendingItemsRef = useRef<ParsedIntentItem[] | undefined>(undefined);
 
   const sttRef = useRef<SpeechToTextProvider | null>(null);
   const ttsRef = useRef<TextToSpeechProvider | null>(null);
@@ -62,7 +64,9 @@ export function useConversation(): ConversationHookReturn {
   const buildContext = useCallback(
     () => ({
       state: uiState,
-      draftId: draft?.id,
+      draft_id: draft?.id,
+      pending_customer: pendingCustomerRef.current,
+      pending_items: pendingItemsRef.current,
     }),
     [uiState, draft],
   );
@@ -164,17 +168,19 @@ export function useConversation(): ConversationHookReturn {
           }
 
           case 'create_invoice': {
-            if (intent.needs_clarification) {
-              const question = intent.needs_clarification;
-              addTurn(makeTurn('assistant', question));
-              setUiState('AWAITING_CLARIFICATION');
-              await speak(question);
-            } else if (intent.customer_name && intent.items?.length) {
+            const resolvedCustomer =
+              intent.customer_name ?? pendingCustomerRef.current ?? null;
+            const resolvedItems =
+              intent.items?.length ? intent.items : (pendingItemsRef.current ?? []);
+
+            if (resolvedCustomer && resolvedItems.length > 0 && !intent.needs_clarification) {
+              pendingCustomerRef.current = undefined;
+              pendingItemsRef.current = undefined;
               // Create draft
               try {
                 const newDraft = await api.createDraft({
-                  customer_name: intent.customer_name,
-                  items: intent.items.map((item) => ({
+                  customer_name: resolvedCustomer,
+                  items: resolvedItems.map((item) => ({
                     product_name: item.product_name,
                     quantity: item.quantity,
                   })),
@@ -184,7 +190,7 @@ export function useConversation(): ConversationHookReturn {
 
                 const totalStr = `₹${newDraft.total.toLocaleString('en-IN')}`;
                 const summary =
-                  `${intent.customer_name} ke liye invoice draft taiyaar hai. ` +
+                  `${resolvedCustomer} ke liye invoice draft taiyaar hai. ` +
                   `Kul ${newDraft.line_items.length} item, total ${totalStr}. Confirm karein?`;
                 addTurn(makeTurn('assistant', summary));
                 await speak(summary);
@@ -195,12 +201,16 @@ export function useConversation(): ConversationHookReturn {
                 await speak('Invoice draft mein kuch problem aayi. Dobara try karein.');
               }
             } else {
-              const msg =
+              if (resolvedCustomer) pendingCustomerRef.current = resolvedCustomer;
+              if (resolvedItems.length > 0) pendingItemsRef.current = resolvedItems;
+              const question =
                 intent.needs_clarification ??
-                'Kripya customer ka naam aur item batayein.';
-              addTurn(makeTurn('assistant', msg));
+                (!resolvedCustomer
+                  ? 'Kis customer ke liye invoice banana hai?'
+                  : 'Kaunsa product chahiye aur kitni quantity?');
+              addTurn(makeTurn('assistant', question));
               setUiState('AWAITING_CLARIFICATION');
-              await speak(msg);
+              await speak(question);
             }
             break;
           }

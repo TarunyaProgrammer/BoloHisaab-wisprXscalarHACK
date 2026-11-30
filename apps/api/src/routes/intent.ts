@@ -18,7 +18,18 @@ const intentBodySchema = z.object({
         'ERROR',
       ]),
       draftId: z.string().optional(),
+      draft_id: z.string().optional(),
       pendingQuestion: z.string().optional(),
+      pending_customer: z.string().optional(),
+      pending_items: z
+        .array(
+          z.object({
+            product_name: z.string(),
+            quantity: z.number(),
+            unit_price: z.number().nullable(),
+          }),
+        )
+        .optional(),
     })
     .optional(),
 });
