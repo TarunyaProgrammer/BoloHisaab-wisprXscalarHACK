@@ -158,6 +158,21 @@ body {
   animation: dotBounce 1.2s ease-in-out infinite;
 }
 
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
