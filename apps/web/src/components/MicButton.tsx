@@ -1,4 +1,5 @@
 import type { ConversationState } from '@shared/index';
+import { IconCheck, IconMic, IconVolume } from './Icons';
 
 interface MicButtonProps {
   state: ConversationState;
@@ -21,63 +22,63 @@ export function MicButton({ state, isSpeaking = false, onPress }: MicButtonProps
     IDLE: {
       bg: 'var(--mic-idle)',
       ringClass: '',
-      label: 'बोलें',
-      aria: 'माइक दबाकर बोलें',
+      label: 'Tap to speak in Hindi or Hinglish',
+      aria: 'Start voice input',
     },
     LISTENING: {
       bg: 'var(--mic-listening)',
       ringClass: 'mic-listening',
-      label: 'सुन रहे हैं...',
-      aria: 'सुन रहे हैं, रोकने के लिए दबाएं',
+      label: 'Listening... tap to stop',
+      aria: 'Listening, tap to stop',
     },
     PROCESSING: {
       bg: 'var(--mic-processing)',
-      ringClass: 'mic-processing-ring',
-      label: 'समझ रहे हैं...',
-      aria: 'समझ रहे हैं',
+      ringClass: '',
+      label: 'Understanding your request...',
+      aria: 'Processing speech',
     },
     AWAITING_CLARIFICATION: {
       bg: 'var(--brand)',
       ringClass: '',
-      label: 'जवाब दें',
-      aria: 'जवाब देने के लिए बोलें',
+      label: 'Tap to reply',
+      aria: 'Tap to answer clarification',
     },
     READY_FOR_CONFIRMATION: {
       bg: 'var(--success)',
       ringClass: '',
-      label: 'Confirm?',
-      aria: 'Confirm बोलने के लिए दबाएं',
+      label: 'Say "Confirm" or tap button on right',
+      aria: 'Speak to confirm invoice',
     },
     SAVING: {
       bg: 'var(--mic-processing)',
-      ringClass: 'mic-processing-ring',
-      label: 'सेव हो रहा है...',
-      aria: 'सेव हो रहा है',
+      ringClass: '',
+      label: 'Finalizing tax invoice...',
+      aria: 'Saving invoice',
     },
     SPEAKING: {
       bg: 'var(--mic-speaking)',
       ringClass: 'mic-speaking',
-      label: 'बोल रहे हैं...',
-      aria: 'जवाब दे रहे हैं',
+      label: 'Speaking response...',
+      aria: 'Speaking response',
     },
     INVOICE_CREATED: {
       bg: 'var(--success)',
       ringClass: '',
-      label: 'Done! नया बोलें',
-      aria: 'Invoice बन गया, नया बनाने के लिए दबाएं',
+      label: 'Invoice created. Tap for another',
+      aria: 'Invoice created, tap to start another',
     },
     ERROR: {
-      bg: 'var(--error)',
+      bg: 'var(--pastel-red-text)',
       ringClass: '',
-      label: 'दोबारा बोलें',
-      aria: 'त्रुटि, दोबारा बोलें',
+      label: 'Could not catch that. Tap to retry',
+      aria: 'Error, tap to speak again',
     },
   };
 
   const current = config[effectiveState] ?? config.IDLE;
 
   return (
-    <div className="flex flex-col items-center gap-3 select-none">
+    <div className="flex flex-col items-center gap-2.5 select-none">
       <div className={`relative flex items-center justify-center rounded-full ${current.ringClass}`}>
         <button
           type="button"
@@ -85,10 +86,10 @@ export function MicButton({ state, isSpeaking = false, onPress }: MicButtonProps
           disabled={isDisabled}
           aria-label={current.aria}
           style={{ backgroundColor: current.bg }}
-          className="relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:ring-offset-2 focus:ring-offset-[var(--bg-base)]"
+          className="relative flex h-16 w-16 items-center justify-center rounded-full text-white transition-transform duration-150 hover:scale-[1.04] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:ring-offset-2 focus:ring-offset-[var(--bg-card)]"
         >
           {effectiveState === 'PROCESSING' || effectiveState === 'SAVING' ? (
-            <svg className="h-8 w-8 animate-spin" viewBox="0 0 24 24" fill="none">
+            <svg className="h-6 w-6 animate-spin" viewBox="0 0 24 24" fill="none">
               <circle
                 className="opacity-25"
                 cx="12"
@@ -104,25 +105,17 @@ export function MicButton({ state, isSpeaking = false, onPress }: MicButtonProps
               />
             </svg>
           ) : effectiveState === 'SPEAKING' ? (
-            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M11 5L6 9H2v6h4l5 4V5z" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M15.54 8.46a5 5 0 010 7.07" strokeLinecap="round" />
-              <path d="M19.07 4.93a10 10 0 010 14.14" strokeLinecap="round" />
-            </svg>
+            <IconVolume className="h-6 w-6" />
           ) : effectiveState === 'INVOICE_CREATED' || effectiveState === 'READY_FOR_CONFIRMATION' ? (
-            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <IconCheck className="h-6 w-6" />
           ) : (
-            <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="9" y="2" width="6" height="12" rx="3" />
-              <path d="M5 10a7 7 0 0014 0" strokeLinecap="round" />
-              <path d="M12 19v3M8 22h8" strokeLinecap="round" />
-            </svg>
+            <IconMic className="h-6 w-6" />
           )}
         </button>
       </div>
-      <span className="text-sm font-medium text-[var(--text-secondary)]">{current.label}</span>
+      <span className="text-xs font-medium text-[var(--text-secondary)]">
+        {current.label}
+      </span>
     </div>
   );
 }

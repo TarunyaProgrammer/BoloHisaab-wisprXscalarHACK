@@ -5,17 +5,35 @@ interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status }: StatusBadgeProps) {
-  const styles: Record<InvoiceStatus, string> = {
-    DRAFT: 'bg-amber-500/15 text-[var(--warning)] border-amber-500/30',
-    CONFIRMED: 'bg-emerald-500/15 text-[var(--success)] border-emerald-500/30',
-    CANCELLED: 'bg-red-500/15 text-[var(--error)] border-red-500/30',
+  const styles: Record<
+    InvoiceStatus,
+    { bg: string; dot: string; label: string }
+  > = {
+    DRAFT: {
+      bg: 'bg-[var(--pastel-sand-bg)] text-[var(--pastel-sand-text)] border-[var(--pastel-sand-bdr)]',
+      dot: 'bg-[#D97706]',
+      label: 'Draft',
+    },
+    CONFIRMED: {
+      bg: 'bg-[var(--pastel-green-bg)] text-[var(--pastel-green-text)] border-[var(--pastel-green-bdr)]',
+      dot: 'bg-[#16A34A]',
+      label: 'Confirmed',
+    },
+    CANCELLED: {
+      bg: 'bg-[var(--pastel-red-bg)] text-[var(--pastel-red-text)] border-[var(--pastel-red-bdr)]',
+      dot: 'bg-[#DC2626]',
+      label: 'Cancelled',
+    },
   };
+
+  const current = styles[status];
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${current.bg}`}
     >
-      {status}
+      <span className={`h-1.5 w-1.5 rounded-full ${current.dot}`} />
+      <span>{current.label}</span>
     </span>
   );
 }
