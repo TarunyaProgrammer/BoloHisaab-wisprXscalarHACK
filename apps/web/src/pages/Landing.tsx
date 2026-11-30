@@ -231,11 +231,9 @@ export function Landing() {
                 <span>Stop losing ₹18,000+/yr to forgotten udhaar &amp; manual errors</span>
               </div>
 
-              <h1 className="hero-stagger text-4xl sm:text-5xl xl:text-[56px] font-bold tracking-[-0.03em] leading-[1.05] text-[#111111]">
+              <h1 className="hero-stagger font-editorial text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-[-0.03em] leading-[1.06] text-[#111111]">
                 Hisaab made{' '}
-                <span className="font-editorial font-normal italic text-[var(--brand)]">
-                  effortless
-                </span>{' '}
+                <span className="text-[var(--brand)]">effortless</span>{' '}
                 for Indian shops.
               </h1>
 
