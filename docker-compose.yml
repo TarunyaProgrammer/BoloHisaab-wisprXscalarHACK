@@ -21,10 +21,10 @@ services:
       context: .
       dockerfile: apps/api/Dockerfile
     restart: unless-stopped
-    env_file: .env
     environment:
       DATABASE_URL: postgres://bolohisaab:bolohisaab@db:5432/bolohisaab
       PORT: "3001"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     ports:
       - "3001:3001"
     depends_on:
