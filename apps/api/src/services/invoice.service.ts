@@ -2,6 +2,7 @@ import prisma from '../lib/prisma.ts';
 import type {
   InvoiceDraft,
   CreateDraftBody,
+  PaymentStatus,
 } from '../../../../packages/shared/src/index.ts';
 import { generateInvoicePdf, getPdfPath } from './pdf.service.ts';
 import type {
@@ -9,6 +10,7 @@ import type {
   LineItem as PrismaLineItem,
   Customer as PrismaCustomer,
   Product as PrismaProduct,
+  Payment as PrismaPayment,
 } from '@prisma/client';
 import { Decimal } from '@prisma/client/runtime/library.js';
 
@@ -31,6 +33,13 @@ class AppError extends Error {
 type PrismaInvoiceFull = PrismaInvoice & {
   customer: PrismaCustomer;
   lineItems: (PrismaLineItem & { product: PrismaProduct })[];
+  payments?: PrismaPayment[];
+};
+
+const INVOICE_INCLUDE = {
+  customer: true,
+  lineItems: { include: { product: true } },
+  payments: { orderBy: { paidAt: 'desc' as const } },
 };
 
 // ── InvoiceService ────────────────────────────────────────────────────────────
@@ -107,10 +116,7 @@ export class InvoiceService {
           })),
         },
       },
-      include: {
-        customer: true,
-        lineItems: { include: { product: true } },
-      },
+      include: INVOICE_INCLUDE,
     });
 
     return this.mapToDto(invoice as PrismaInvoiceFull);
@@ -120,7 +126,7 @@ export class InvoiceService {
   async confirmInvoice(id: string): Promise<InvoiceDraft> {
     const existing = await prisma.invoice.findUnique({
       where: { id },
-      include: { customer: true, lineItems: { include: { product: true } } },
+      include: INVOICE_INCLUDE,
     });
 
     if (!existing) {
@@ -145,7 +151,7 @@ export class InvoiceService {
         confirmedAt: new Date(),
         pdf_path: pdfPath,
       },
-      include: { customer: true, lineItems: { include: { product: true } } },
+      include: INVOICE_INCLUDE,
     });
 
     // Satisfy TypeScript — buffer used to persist file inside generateInvoicePdf
@@ -159,7 +165,7 @@ export class InvoiceService {
     const invoices = await prisma.invoice.findMany({
       take: limit,
       orderBy: { createdAt: 'desc' },
-      include: { customer: true, lineItems: { include: { product: true } } },
+      include: INVOICE_INCLUDE,
     });
     return invoices.map((inv) => this.mapToDto(inv as PrismaInvoiceFull));
   }
@@ -168,7 +174,7 @@ export class InvoiceService {
   async getInvoice(id: string): Promise<InvoiceDraft | null> {
     const invoice = await prisma.invoice.findUnique({
       where: { id },
-      include: { customer: true, lineItems: { include: { product: true } } },
+      include: INVOICE_INCLUDE,
     });
     if (!invoice) return null;
     return this.mapToDto(invoice as PrismaInvoiceFull);
@@ -176,12 +182,35 @@ export class InvoiceService {
 
   // ── mapToDto ────────────────────────────────────────────────────────────────
   private mapToDto(invoice: PrismaInvoiceFull): InvoiceDraft {
+    const total = Number(invoice.total);
+    const payments = (invoice.payments ?? []).map((p) => ({
+      id: p.id,
+      invoice_id: p.invoiceId,
+      amount: Number(p.amount),
+      method: p.method,
+      reference: p.reference,
+      paid_at: p.paidAt.toISOString(),
+    }));
+
+    const amount_paid = Number(
+      payments.reduce((sum, p) => sum + p.amount, 0).toFixed(2),
+    );
+    const balance_due = Number(Math.max(0, total - amount_paid).toFixed(2));
+    const payment_status: PaymentStatus =
+      amount_paid <= 0
+        ? 'UNPAID'
+        : balance_due <= 0.01
+          ? 'PAID'
+          : 'PARTIAL';
+
     return {
       id: invoice.id,
       customer: {
         id: invoice.customer.id,
         name: invoice.customer.name,
         phone: invoice.customer.phone,
+        address: invoice.customer.address,
+        gstin: invoice.customer.gstin,
       },
       line_items: invoice.lineItems.map((li) => ({
         id: li.id,
@@ -191,6 +220,8 @@ export class InvoiceService {
           description: li.product.description,
           unit_price: Number(li.product.unit_price),
           unit: li.product.unit,
+          sku: li.product.sku,
+          tax_rate: Number(li.product.tax_rate),
         },
         quantity: li.quantity,
         unit_price: Number(li.unit_price),
@@ -199,7 +230,11 @@ export class InvoiceService {
       subtotal: Number(invoice.subtotal),
       tax_rate: Number(invoice.tax_rate),
       tax_amount: Number(invoice.tax_amount),
-      total: Number(invoice.total),
+      total,
+      amount_paid,
+      balance_due,
+      payment_status,
+      payments,
       status: invoice.status,
       created_at: invoice.createdAt.toISOString(),
       confirmed_at: invoice.confirmedAt?.toISOString() ?? null,

@@ -6,6 +6,8 @@ import { createIntentRouter } from './routes/intent.ts';
 import customersRouter from './routes/customers.ts';
 import productsRouter from './routes/products.ts';
 import invoicesRouter from './routes/invoices.ts';
+import paymentsRouter from './routes/payments.ts';
+import settingsRouter from './routes/settings.ts';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
@@ -42,6 +44,8 @@ app.use('/api/intent', createIntentRouter(intentService));
 app.use('/api/customers', customersRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/invoices', invoicesRouter);
+app.use('/api/payments', paymentsRouter);
+app.use('/api/settings', settingsRouter);
 
 interface HttpError extends Error {
   statusCode?: number;

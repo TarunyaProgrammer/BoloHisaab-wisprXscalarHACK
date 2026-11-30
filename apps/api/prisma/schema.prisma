@@ -11,6 +11,8 @@ model Customer {
   id        String    @id @default(cuid())
   name      String    @unique
   phone     String?
+  address   String?
+  gstin     String?
   invoices  Invoice[]
   createdAt DateTime  @default(now())
 }
@@ -18,9 +20,11 @@ model Customer {
 model Product {
   id          String     @id @default(cuid())
   name        String     @unique
+  sku         String?
   description String?
   unit_price  Decimal    @db.Decimal(10, 2)
   unit        String     @default("piece")
+  tax_rate    Decimal    @default(0.18) @db.Decimal(5, 4)
   lineItems   LineItem[]
   createdAt   DateTime   @default(now())
 }
@@ -30,6 +34,7 @@ model Invoice {
   customer    Customer      @relation(fields: [customerId], references: [id])
   customerId  String
   lineItems   LineItem[]
+  payments    Payment[]
   subtotal    Decimal       @db.Decimal(10, 2)
   tax_rate    Decimal       @db.Decimal(5, 4)
   tax_amount  Decimal       @db.Decimal(10, 2)
@@ -51,8 +56,37 @@ model LineItem {
   subtotal   Decimal @db.Decimal(10, 2)
 }
 
+model Payment {
+  id        String        @id @default(cuid())
+  invoice   Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoiceId String
+  amount    Decimal       @db.Decimal(10, 2)
+  method    PaymentMethod @default(UPI)
+  reference String?
+  paidAt    DateTime      @default(now())
+  createdAt DateTime      @default(now())
+}
+
+model BusinessProfile {
+  id               String   @id @default("default")
+  name             String   @default("BoloHisaab Electricals")
+  address          String?  @default("14, Sadar Bazar, New Delhi 110006")
+  gstin            String?  @default("07AABCU9603R1ZM")
+  currency         String   @default("INR")
+  default_tax_rate Decimal  @default(0.18) @db.Decimal(5, 4)
+  voice_lang       String   @default("hi-IN")
+  updatedAt        DateTime @updatedAt
+}
+
 enum InvoiceStatus {
   DRAFT
   CONFIRMED
   CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CHEQUE
 }
