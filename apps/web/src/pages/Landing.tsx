@@ -77,13 +77,14 @@ export function Landing() {
         ease: 'power3.out',
       });
 
-      // Confident one-time entrance on hero 3D phone (no cheap bobbing)
-      gsap.from('.hero-float-phone', {
-        y: 24,
-        scale: 0.96,
-        opacity: 0,
-        duration: 0.95,
-        ease: 'power3.out',
+      // Continuous 3D float on hero transparent phone
+      gsap.to('.hero-float-phone', {
+        y: -14,
+        rotation: 1.2,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
       });
 
       // Scroll-triggered section reveals
