@@ -20,15 +20,6 @@ export function IndiaVoiceMap() {
 
         <circle cx="210" cy="240" r="215" fill="url(#india-aura)" />
 
-        <path
-          d="M151.6,45.0 L165.0,73.7 L170.0,88.5 L164.0,102.5 L196.7,121.7 L182.6,141.8 L209.0,154.4 L245.8,164.3 L264.4,173.1 L292.5,176.2 L292.3,161.3 L301.7,152.0 L303.2,166.3 L324.4,169.5 L347.3,170.1 L342.6,156.6 L366.3,144.0 L393.7,138.4 L410.0,141.3 L420.2,149.5 L416.4,157.6 L407.7,163.9 L390.3,182.2 L382.0,201.3 L365.1,210.0 L361.4,229.8 L356.1,239.4 L345.0,216.5 L335.2,218.3 L345.6,209.2 L344.0,194.5 L318.2,192.7 L310.4,182.0 L294.6,185.5 L295.9,198.6 L301.3,207.7 L303.8,227.3 L303.9,244.5 L277.6,247.3 L271.0,266.7 L235.7,293.4 L211.6,312.0 L204.7,322.2 L185.9,328.2 L184.6,358.0 L179.5,383.7 L172.3,409.0 L170.2,424.7 L153.0,438.7 L134.4,429.3 L122.8,394.5 L110.6,373.8 L104.8,346.7 L86.6,298.8 L82.5,262.8 L59.8,258.0 L32.0,238.7 L34.6,227.8 L27.6,205.9 L55.2,193.5 L45.9,175.1 L52.1,153.4 L82.5,139.4 L104.5,110.2 L116.1,91.6 L100.1,74.7 L102.0,55.8 L138.3,57.1 Z"
-          fill="rgba(16, 185, 129, 0.04)"
-          stroke="#34D399"
-          strokeOpacity="0.28"
-          strokeWidth="1.1"
-          strokeLinejoin="round"
-        />
-
         {dots.map(([x, y], i) => (
           <circle
             key={i}
@@ -69,18 +60,6 @@ export function IndiaVoiceMap() {
         <div className="text-xs font-bold text-[#111111]">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</div>
         <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
           AMRITSAR · PUNJABI
-        </div>
-        <div className="mx-auto -mb-2.5 mt-1 h-2 w-2 rotate-45 bg-white" />
-      </div>
-
-      {/* Delhi Pin */}
-      <div
-        className="absolute -translate-x-1/2 -translate-y-full rounded-xl bg-white px-3 py-1.5 text-center shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
-        style={{ left: '43%', top: '24%' }}
-      >
-        <div className="text-xs font-bold text-[#111111]">नमस्ते</div>
-        <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
-          DELHI · HINDI
         </div>
         <div className="mx-auto -mb-2.5 mt-1 h-2 w-2 rotate-45 bg-white" />
       </div>

@@ -273,11 +273,11 @@ export function Landing() {
         </div>
 
         {/* Hero Bottom Community Strip */}
-        <div className="relative z-10 w-full mx-auto max-w-[1360px] px-4 pt-2 flex justify-center">
+        <div className="relative z-10 w-full px-4 pt-4 flex justify-center">
           <img
             src="/images/hero-bottom.png"
             alt="Indian builders, shopkeepers, and voices"
-            className="w-full max-w-5xl h-auto max-h-[160px] object-contain object-bottom select-none"
+            className="w-[92vw] max-w-[1240px] h-auto object-contain object-bottom select-none"
           />
         </div>
       </section>
