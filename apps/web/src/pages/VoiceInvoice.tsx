@@ -94,8 +94,7 @@ export function VoiceInvoice() {
             </svg>
           </Link>
 
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-primary)]">
-            <span className={`h-2 w-2 rounded-full ${currentStatus.dot}`} />
+          <div className="inline-flex items-center text-xs font-medium text-[var(--text-primary)]">
             <span>{currentStatus.text}</span>
           </div>
 
@@ -125,19 +124,6 @@ export function VoiceInvoice() {
             </h1>
             <div className="flex items-center justify-center gap-2 text-sm text-[var(--text-secondary)]">
               <span>{subline}</span>
-              {(effectiveState === 'LISTENING' || effectiveState === 'PROCESSING') && (
-                <span className="inline-flex items-center gap-1" aria-hidden="true">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] voice-dot" />
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] voice-dot"
-                    style={{ animationDelay: '160ms' }}
-                  />
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] voice-dot"
-                    style={{ animationDelay: '320ms' }}
-                  />
-                </span>
-              )}
             </div>
           </div>
 

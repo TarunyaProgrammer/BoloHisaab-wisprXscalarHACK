@@ -15,7 +15,6 @@ import {
   Wallet,
 } from 'lucide-react';
 import { IndiaVoiceMap } from '../components/IndiaVoiceMap';
-import { IndianVoicesLineup } from '../components/IndianVoicesLineup';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -625,9 +624,9 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── FOOTER: Grounded Dark #0B1D16 with Illustrated Indian Lineup ────── */}
-      <footer className="w-full bg-[#0B1D16] text-white pt-14 pb-0 border-t border-white/10 overflow-hidden">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6 pb-10">
+      {/* ── FOOTER: Clean Grounded #0B1D16 Bharat Footer ────────────────────── */}
+      <footer className="w-full bg-[#0B1D16] text-white py-14 border-t border-white/10">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2.5">
               <span className="font-editorial text-xl font-bold tracking-tight text-white">
@@ -654,10 +653,6 @@ export function Landing() {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-        </div>
-
-        <div className="mx-auto max-w-[1280px] px-4 flex justify-center">
-          <IndianVoicesLineup />
         </div>
       </footer>
     </div>

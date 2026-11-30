@@ -26,9 +26,8 @@ export function StatusBadge({ status }: { status: InvoiceStatus }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${current.bg}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide ${current.bg}`}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${current.dot}`} />
       <span>{current.label}</span>
     </span>
   );

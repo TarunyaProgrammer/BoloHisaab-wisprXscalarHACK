@@ -177,11 +177,6 @@ function WorkspaceLayout() {
                 <span className="text-[11px] font-semibold text-[var(--text-primary)]">
                   Voice Status
                 </span>
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    micAvailable ? 'bg-[#16A34A]' : 'bg-[#D97706]'
-                  }`}
-                />
               </div>
               <p className="text-[11px] leading-snug text-[var(--text-secondary)]">
                 {micAvailable ? 'Hindi · Hinglish ready' : 'Text fallback active'}

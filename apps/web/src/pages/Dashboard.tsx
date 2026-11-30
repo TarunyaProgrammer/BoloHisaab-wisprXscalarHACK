@@ -143,9 +143,8 @@ export function Dashboard() {
             <h1 className="font-editorial text-3xl text-[var(--text-primary)]">
               Business Overview
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pastel-green-bdr)] bg-[var(--pastel-green-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--pastel-green-text)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
-              <span>Ready</span>
+            <span className="inline-flex items-center rounded-full border border-[var(--pastel-green-bdr)] bg-[var(--pastel-green-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--pastel-green-text)]">
+              Ready
             </span>
           </div>
         </div>
