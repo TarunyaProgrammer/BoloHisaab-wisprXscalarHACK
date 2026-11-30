@@ -277,7 +277,7 @@ export function Landing() {
           <img
             src="/images/hero-bottom.png"
             alt="Indian builders, shopkeepers, and voices"
-            className="w-[92vw] max-w-[1240px] h-auto object-contain object-bottom select-none"
+            className="w-[592vw] max-w-[1440px] h-auto object-contain object-bottom select-none"
           />
         </div>
       </section>
