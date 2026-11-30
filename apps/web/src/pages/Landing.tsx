@@ -144,7 +144,7 @@ export function Landing() {
   return (
     <div ref={rootRef} className="min-h-screen w-full bg-[#FFFFFF] text-[var(--text-primary)] overflow-x-hidden">
       {/* ── 100vw × 100vh PATRIOTIC HERO ────────────────────────────────────── */}
-      <section className="relative w-screen min-h-screen lg:h-screen flex flex-col justify-between overflow-hidden bg-[#081210] text-white">
+      <section className="relative w-screen min-h-screen lg:h-screen flex flex-col justify-between overflow-hidden bg-[#0B1D16] text-white">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -161,8 +161,8 @@ export function Landing() {
               <rect width="64" height="64" rx="14" fill="#FFFFFF" fillOpacity="0.12" />
               <rect x="14" y="13" width="24" height="34" rx="4" stroke="#FFFFFF" strokeWidth="2.5" />
               <path d="M20 22H32M20 29H28" stroke="#94A3B8" strokeWidth="2.2" strokeLinecap="round" />
-              <circle cx="44" cy="40" r="11.5" fill="#4ADE80" stroke="#081210" strokeWidth="3" />
-              <path d="M40 40V40.01M44 36V44M48 38.5V41.5" stroke="#081210" strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx="44" cy="40" r="11.5" fill="#4ADE80" stroke="#0B1D16" strokeWidth="3" />
+              <path d="M40 40V40.01M44 36V44M48 38.5V41.5" stroke="#0B1D16" strokeWidth="2.4" strokeLinecap="round" />
             </svg>
             <span className="font-editorial text-xl font-bold tracking-tight text-white">
               BoloHisaab
@@ -184,7 +184,7 @@ export function Landing() {
             </a>
             <Link
               to="/login"
-              className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#E9D5FF]"
+              className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#111111] transition hover:bg-[#10B981]"
             >
               View Demo
             </Link>
@@ -205,7 +205,7 @@ export function Landing() {
 
             <h1 className="hero-stagger font-editorial text-3xl sm:text-5xl xl:text-[52px] font-bold tracking-[-0.03em] leading-[1.06] text-white">
               India has a billion voices.{' '}
-              <span className="block text-[#D8B4FE]">Hisaab built for them.</span>
+              <span className="block text-[#34D399]">Hisaab built for them.</span>
             </h1>
 
             <p className="hero-stagger max-w-xl text-sm sm:text-base leading-relaxed text-white/75">
@@ -218,7 +218,7 @@ export function Landing() {
             <div className="hero-stagger flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#E9D5FF] px-6 py-3 text-xs font-semibold text-[#111111] transition hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 text-xs font-semibold text-[#0B1D16] transition hover:bg-[#34D399]"
               >
                 <span>Go to workspace</span>
                 <ArrowRight className="h-4 w-4" />
@@ -257,7 +257,7 @@ export function Landing() {
 
               <div>
                 <div className="flex items-center gap-1.5 text-[10px] text-white/55 mb-1">
-                  <TrendingUp className="h-3.5 w-3.5 text-[#D8B4FE]" />
+                  <TrendingUp className="h-3.5 w-3.5 text-[#34D399]" />
                   <span>TIME SAVED</span>
                 </div>
                 <div id="stat-saved" className="font-mono-nums text-2xl sm:text-3xl font-bold text-white">
@@ -625,8 +625,8 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── FOOTER: Grounded Dark #081210 with Illustrated Indian Lineup ────── */}
-      <footer className="w-full bg-[#081210] text-white pt-14 pb-0 border-t border-white/10 overflow-hidden">
+      {/* ── FOOTER: Grounded Dark #0B1D16 with Illustrated Indian Lineup ────── */}
+      <footer className="w-full bg-[#0B1D16] text-white pt-14 pb-0 border-t border-white/10 overflow-hidden">
         <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6 pb-10">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2.5">
@@ -648,7 +648,7 @@ export function Landing() {
             </Link>
             <Link
               to="/login"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#E9D5FF] px-6 py-3 text-xs font-semibold text-[#111111] transition hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3 text-xs font-semibold text-[#0B1D16] transition hover:bg-[#34D399]"
             >
               <span>Go to workspace</span>
               <ArrowRight className="h-3.5 w-3.5" />

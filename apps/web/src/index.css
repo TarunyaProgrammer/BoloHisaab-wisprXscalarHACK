@@ -8,23 +8,23 @@
 @tailwind utilities;
 
 :root {
-  /* Surfaces */
-  --bg-base:     #F8F8F6;
+  /* Surfaces — Warm Alabaster & Pure White */
+  --bg-base:     #F7F8F6;
   --bg-elevated: #FFFFFF;
   --bg-card:     #FFFFFF;
-  --bg-subtle:   #F3F2EE;
+  --bg-subtle:   #F1F3EF;
   --bg-input:    #FFFFFF;
 
   /* Borders */
-  --border-hairline: #EAEAEA;
-  --border-strong:   #D4D4D0;
+  --border-hairline: #E4E6E1;
+  --border-strong:   #CDD1C8;
 
-  /* Brand & Primary Action (inspired by reference cobalt + charcoal ink) */
-  --brand:       #2563EB;
-  --brand-hover: #1D4ED8;
-  --brand-tint:  #EFF6FF;
-  --ink-solid:   #111111;
-  --ink-hover:   #2B2B2B;
+  /* Brand & Primary Action — Bharat Emerald Teal + Deep Trust Ink */
+  --brand:       #0F766E;
+  --brand-hover: #115E59;
+  --brand-tint:  #F0FDFA;
+  --ink-solid:   #0B1D16;
+  --ink-hover:   #132E23;
 
   /* Semantic Muted Pastels (minimalist-ui + WCAG AA contrast) */
   --pastel-green-bg:   #EDF3EC;
