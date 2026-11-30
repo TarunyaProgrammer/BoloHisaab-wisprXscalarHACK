@@ -2,7 +2,7 @@ FROM node:20-alpine AS builder
 RUN npm install -g pnpm@9
 WORKDIR /app
 
-COPY package.json pnpm-workspace.yaml tsconfig.base.json .npmrc ./
+COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/web/package.json ./apps/web/
 
