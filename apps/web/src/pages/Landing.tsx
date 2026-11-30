@@ -13,7 +13,6 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
-import { BrandLogo } from '../components/BrandLogo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -156,8 +155,17 @@ export function Landing() {
 
         {/* Full-Width Top Navigation */}
         <header className="relative z-20 mx-auto max-w-[1440px] w-full px-6 lg:px-14 py-5 flex items-center justify-between">
-          <div className="rounded-xl bg-white px-3.5 py-2 shadow-sm">
-            <BrandLogo />
+          <div className="flex items-center gap-2.5 select-none">
+            <svg className="h-7 w-7 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#FFFFFF" fillOpacity="0.12" />
+              <rect x="14" y="13" width="24" height="34" rx="4" stroke="#FFFFFF" strokeWidth="2.5" />
+              <path d="M20 22H32M20 29H28" stroke="#94A3B8" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="44" cy="40" r="11.5" fill="#4ADE80" stroke="#081210" strokeWidth="3" />
+              <path d="M40 40V40.01M44 36V44M48 38.5V41.5" stroke="#081210" strokeWidth="2.4" strokeLinecap="round" />
+            </svg>
+            <span className="font-editorial text-xl font-bold tracking-tight text-white">
+              BoloHisaab
+            </span>
           </div>
 
           <nav className="flex items-center gap-6 text-xs font-medium text-white/75">
@@ -195,7 +203,7 @@ export function Landing() {
               <span>Built for India, by India · Voice-First Accounting</span>
             </div>
 
-            <h1 className="hero-stagger font-editorial text-4xl sm:text-5xl xl:text-[58px] font-bold tracking-[-0.03em] leading-[1.05] text-white">
+            <h1 className="hero-stagger font-editorial text-3xl sm:text-4xl xl:text-[48px] font-bold tracking-[-0.03em] leading-[1.08] text-white">
               India has a billion voices.{' '}
               <span className="block text-[#D8B4FE]">Hisaab built for them.</span>
             </h1>
@@ -261,77 +269,86 @@ export function Landing() {
             </div>
           </div>
 
-          {/* Right: Dotted Map of India with Regional Greeting Pins + 3D Phone Accent */}
-          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[380px] lg:min-h-[460px]">
-            <svg
-              viewBox="0 0 360 400"
-              className="hero-phone-enter w-full max-w-[390px] opacity-95"
-              aria-label="Dotted map of India connecting local voices"
-            >
-              <defs>
-                <pattern
-                  id="hero-india-dots"
-                  x="0"
-                  y="0"
-                  width="9"
-                  height="9"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="3" cy="3" r="1.4" fill="#34D399" fillOpacity="0.45" />
-                </pattern>
-              </defs>
-              <path
-                d="M155,22 L185,34 L198,62 L222,74 L214,98 L242,118 L286,120 L318,108 L334,126 L316,158 L288,162 L274,186 L252,192 L240,224 L216,256 L194,298 L174,352 L154,382 L138,354 L124,308 L108,264 L78,228 L52,196 L64,162 L92,148 L106,112 L126,76 L136,42 Z"
-                fill="url(#hero-india-dots)"
-                stroke="#34D399"
-                strokeOpacity="0.35"
-                strokeWidth="1.2"
-              />
-              {[
-                [150, 78],
-                [162, 114],
-                [122, 152],
-                [198, 146],
-                [268, 146],
-                [112, 224],
-                [154, 248],
-                [186, 266],
-                [156, 316],
-                [172, 344],
-              ].map(([cx, cy], idx) => (
-                <g key={idx}>
-                  <circle cx={cx} cy={cy} r="7" fill="#FBBF24" fillOpacity="0.22" />
-                  <circle cx={cx} cy={cy} r="2.8" fill="#FDE68A" />
-                </g>
-              ))}
-            </svg>
+          {/* Right: Accurate Dotted Map of India with Anchored City Pins */}
+          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[400px] lg:min-h-[470px]">
+            <div className="hero-phone-enter relative w-full max-w-[420px]">
+              <svg
+                viewBox="0 0 400 440"
+                className="w-full h-auto"
+                aria-label="Dotted map of India connecting local voices"
+              >
+                <defs>
+                  <pattern
+                    id="hero-india-dots"
+                    x="0"
+                    y="0"
+                    width="7"
+                    height="7"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="2.5" cy="2.5" r="1.25" fill="#34D399" fillOpacity="0.52" />
+                  </pattern>
+                  <radialGradient id="india-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
 
-            {/* Regional Language Greeting Pins */}
-            <div className="hero-stagger absolute top-4 left-6 sm:left-14 rounded-xl bg-white px-3.5 py-2 text-center shadow-xl">
-              <div className="text-xs font-bold text-[#111111]">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</div>
-              <div className="text-[9px] font-semibold tracking-wider text-[#64748B]">
-                AMRITSAR · PUNJABI
+                <circle cx="200" cy="220" r="190" fill="url(#india-glow)" />
+
+                {/* Detailed recognizable silhouette of India */}
+                <path
+                  d="M150,24 L168,18 L184,26 L196,22 L208,32 L198,48 L192,64 L206,78 L212,96 L232,110 L256,120 L282,126 L300,122 L314,114 L328,118 L342,108 L356,116 L354,132 L342,146 L336,162 L322,172 L314,158 L302,152 L292,164 L282,152 L268,158 L266,180 L252,198 L244,218 L226,238 L210,256 L194,274 L182,302 L176,332 L166,364 L152,396 L142,410 L132,394 L122,364 L112,332 L104,296 L96,262 L88,232 L72,218 L52,206 L44,190 L58,176 L46,162 L62,152 L82,154 L94,136 L106,118 L108,98 L122,82 L130,62 L134,42 Z"
+                  fill="url(#hero-india-dots)"
+                  stroke="#34D399"
+                  strokeOpacity="0.32"
+                  strokeWidth="1.2"
+                  strokeLinejoin="round"
+                />
+
+                {/* Golden city nodes across India */}
+                {[
+                  [138, 86],   // Amritsar
+                  [156, 114],  // Delhi
+                  [128, 134],  // Jaipur
+                  [92, 184],   // Surat / Ahmedabad
+                  [104, 224],  // Mumbai
+                  [150, 206],  // Indore / Bhopal
+                  [228, 176],  // Kolkata
+                  [164, 258],  // Hyderabad
+                  [142, 316],  // Bengaluru
+                  [174, 326],  // Chennai
+                  [134, 366],  // Kochi
+                ].map(([cx, cy], idx) => (
+                  <g key={idx}>
+                    <circle cx={cx} cy={cy} r="7" fill="#FBBF24" fillOpacity="0.22" />
+                    <circle cx={cx} cy={cy} r="2.6" fill="#FDE68A" />
+                  </g>
+                ))}
+              </svg>
+
+              {/* Anchored Greeting Pin: Amritsar */}
+              <div className="absolute top-[11%] left-[12%] rounded-xl bg-white px-3 py-1.5 text-center shadow-xl">
+                <div className="text-xs font-bold text-[#111111]">ਸਤ ਸ੍ਰੀ ਅਕਾਲ</div>
+                <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
+                  AMRITSAR · PUNJABI
+                </div>
               </div>
-            </div>
 
-            <div className="hero-stagger absolute top-24 right-4 sm:right-10 rounded-xl bg-white px-3.5 py-2 text-center shadow-xl">
-              <div className="text-xs font-bold text-[#111111]">नमस्ते</div>
-              <div className="text-[9px] font-semibold tracking-wider text-[#64748B]">
-                DELHI · HINDI
+              {/* Anchored Greeting Pin: Delhi */}
+              <div className="absolute top-[22%] left-[44%] rounded-xl bg-white px-3 py-1.5 text-center shadow-xl">
+                <div className="text-xs font-bold text-[#111111]">नमस्ते</div>
+                <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
+                  DELHI · HINDI
+                </div>
               </div>
-            </div>
 
-            <div className="hero-stagger absolute bottom-8 left-8 sm:left-16 rounded-xl bg-white px-3.5 py-2 text-center shadow-xl">
-              <div className="text-xs font-bold text-[#111111]">ನಮಸ್ಕಾರ</div>
-              <div className="text-[9px] font-semibold tracking-wider text-[#64748B]">
-                BENGALURU · KANNADA
-              </div>
-            </div>
-
-            <div className="hero-stagger absolute bottom-20 right-6 sm:right-12 rounded-xl bg-white/95 px-3 py-1.5 text-center shadow-xl">
-              <div className="text-xs font-bold text-[#111111]">કેમ છો</div>
-              <div className="text-[9px] font-semibold tracking-wider text-[#64748B]">
-                SURAT · GUJARATI
+              {/* Anchored Greeting Pin: Bengaluru */}
+              <div className="absolute bottom-[16%] left-[21%] rounded-xl bg-white px-3 py-1.5 text-center shadow-xl">
+                <div className="text-xs font-bold text-[#111111]">ನಮಸ್ಕಾರ</div>
+                <div className="text-[8px] font-semibold tracking-wider text-[#64748B]">
+                  BENGALURU · KANNADA
+                </div>
               </div>
             </div>
           </div>
@@ -720,15 +737,18 @@ export function Landing() {
         </div>
       </section>
 
-      {/* ── BAND 8: Clean Patriotic Footer ──────────────────────────────────── */}
-      <footer className="w-full bg-[#081210] text-white py-12 border-t border-white/10">
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6">
+      {/* ── BAND 8: Clean Patriotic Footer with Illustrated India Lineup ────── */}
+      <footer className="w-full bg-[#081210] text-white pt-14 pb-0 border-t border-white/10 overflow-hidden">
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-14 flex flex-wrap items-center justify-between gap-6 pb-10">
           <div className="space-y-2">
-            <div className="inline-block rounded-xl bg-white px-3.5 py-2">
-              <BrandLogo />
+            <div className="inline-flex items-center gap-2.5">
+              <span className="font-editorial text-xl font-bold tracking-tight text-white">
+                BoloHisaab
+              </span>
+              <span className="text-xs text-white/50">· Built for India, by India</span>
             </div>
-            <p className="text-xs text-white/65">
-              Built for India, by India · Empowering 63M+ local shops with voice-first GST &amp; udhaar accounting.
+            <p className="text-xs text-white/65 max-w-md">
+              Empowering 63M+ sabzi vendors, kirana stores, and local retailers with voice-first GST &amp; udhaar accounting.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -746,6 +766,15 @@ export function Landing() {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+        </div>
+
+        {/* Illustrated Indian Voices Strip */}
+        <div className="mx-auto max-w-[1280px] px-4 flex justify-center">
+          <img
+            src="/images/footer-india-people.png"
+            alt="Diverse Indian shopkeepers and citizens"
+            className="w-full max-w-5xl h-auto object-contain select-none"
+          />
         </div>
       </footer>
     </div>
