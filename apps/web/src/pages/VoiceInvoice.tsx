@@ -16,6 +16,7 @@ export function VoiceInvoice() {
     isListening,
     isSpeaking,
     apiMode,
+    serviceNotice,
     sttSupported,
     startListening,
     stopListening,
@@ -99,7 +100,7 @@ export function VoiceInvoice() {
           </div>
 
           <div className="flex items-center gap-2">
-            <ModeIndicator mode={apiMode} />
+            <ModeIndicator mode={apiMode} notice={serviceNotice} />
             <button
               type="button"
               onClick={() => setTranscriptOpen(true)}
@@ -145,11 +146,36 @@ export function VoiceInvoice() {
 
         {/* Bottom Text Fallback Bar */}
         <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-base)]/60 px-5 py-3.5 space-y-2">
+          <p className="text-center text-[10px] text-[var(--text-muted)]">
+            Start with the mic for a hands-free conversation. It listens again after each reply; tap the mic to stop.
+          </p>
           {!sttSupported && (
             <p className="text-center text-[11px] font-medium text-[var(--pastel-sand-text)]">
               Browser voice input unavailable — type your request below
             </p>
           )}
+          <div className="space-y-1.5">
+            <p className="text-[10px] font-medium text-[var(--text-muted)]">Try asking:</p>
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
+              {[
+                'What can you do?',
+                'Create a new invoice',
+                'Show invoice history',
+                'Gupta Enterprises ke liye 5 fan ka invoice banao',
+                'गुप्ता के लिए पाँच पंखे का इनवॉइस बनाओ',
+              ].map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  disabled={inputDisabled}
+                  onClick={() => submitText(prompt)}
+                  className="shrink-0 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[10px] text-[var(--text-secondary)] transition hover:border-[var(--brand)] hover:text-[var(--text-primary)] disabled:opacity-40"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          </div>
           <FallbackTextInput onSubmit={submitText} disabled={inputDisabled} />
         </div>
       </div>

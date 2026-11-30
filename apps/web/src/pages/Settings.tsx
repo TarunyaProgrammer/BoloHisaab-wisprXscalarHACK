@@ -133,6 +133,9 @@ export function Settings() {
               <option value="hi-IN">Hindi / Hinglish (hi-IN)</option>
               <option value="en-IN">Indian English (en-IN)</option>
             </select>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
+              Choose English for English-first speech. Choose Hindi / Hinglish for Hindi or mixed-language speech. The browser provides speech recognition and available spoken voices vary by device.
+            </p>
           </div>
 
           <div className="flex justify-end pt-2">

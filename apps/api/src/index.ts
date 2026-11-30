@@ -49,15 +49,20 @@ app.use('/api/settings', settingsRouter);
 
 interface HttpError extends Error {
   statusCode?: number;
+  status?: number;
 }
 
-app.use((err: HttpError, _req: Request, res: Response, _next: NextFunction) => {
-  const status = err.statusCode ?? 500;
+app.use((err: HttpError, _req: Request, res: Response, next: NextFunction) => {
+  if (res.headersSent) return next(err);
+  const candidateStatus = err.statusCode ?? err.status;
+  const status = candidateStatus && candidateStatus >= 400 && candidateStatus <= 599
+    ? candidateStatus
+    : 500;
   if (status >= 500) {
     console.error('[api error]', err);
   }
   res.status(status).json({
-    error: err.message || 'Internal server error',
+    error: status >= 500 ? 'The server encountered an internal error.' : err.message || 'The request was rejected.',
   });
 });
 

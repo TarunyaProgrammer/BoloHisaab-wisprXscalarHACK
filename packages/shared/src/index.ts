@@ -58,6 +58,8 @@ export type IntentType =
   | 'confirm'
   | 'cancel'
   | 'list_invoices'
+  | 'help'
+  | 'chat'
   | 'clarify'
   | 'unknown';
 
@@ -73,6 +75,9 @@ export interface ParsedIntent {
   items: ParsedIntentItem[];
   raw_text: string;
   needs_clarification: string | null;
+  assistant_message?: string | null;
+  service_notice?: string | null;
+  pending_product?: string | null;
 }
 
 // ── Conversation State Machine ──────────────────────────────
@@ -92,6 +97,7 @@ export interface ConversationContext {
   state: ConversationState;
   pending_customer?: string;
   pending_items?: ParsedIntentItem[];
+  pending_product?: string;
   draft_id?: string;
 }
 

@@ -3,6 +3,7 @@ export interface SpeechToTextProvider {
   start(
     onResult: (transcript: string, isFinal: boolean) => void,
     onError?: (err: string) => void,
+    lang?: string,
   ): void;
   stop(): void;
   destroy(): void;

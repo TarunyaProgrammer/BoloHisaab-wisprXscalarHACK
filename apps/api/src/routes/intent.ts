@@ -20,6 +20,7 @@ const intentBodySchema = z.object({
       draftId: z.string().optional(),
       draft_id: z.string().optional(),
       pendingQuestion: z.string().optional(),
+      pending_product: z.string().optional(),
       pending_customer: z.string().optional(),
       pending_items: z
         .array(

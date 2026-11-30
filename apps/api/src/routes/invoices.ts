@@ -48,6 +48,15 @@ router.post('/confirm/:id', async (req, res, next) => {
   }
 });
 
+router.post('/cancel/:id', async (req, res, next) => {
+  try {
+    const cancelled = await invoiceService.cancelInvoice(req.params.id);
+    res.json({ data: cancelled } satisfies ApiResponse<InvoiceDraft>);
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/', async (req, res, next) => {
   try {
     const rawLimit = Number(req.query.limit ?? 50);

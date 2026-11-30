@@ -160,6 +160,29 @@ export class InvoiceService {
     return this.mapToDto(confirmed as PrismaInvoiceFull);
   }
 
+  // ── cancelInvoice ──────────────────────────────────────────────────────────
+  async cancelInvoice(id: string): Promise<InvoiceDraft> {
+    const existing = await prisma.invoice.findUnique({
+      where: { id },
+      include: INVOICE_INCLUDE,
+    });
+
+    if (!existing) {
+      throw new AppError(`Invoice not found: ${id}`, 404);
+    }
+    if (existing.status !== 'DRAFT') {
+      throw new AppError(`Invoice ${id} is ${existing.status} and cannot be cancelled`, 422);
+    }
+
+    const cancelled = await prisma.invoice.update({
+      where: { id },
+      data: { status: 'CANCELLED' },
+      include: INVOICE_INCLUDE,
+    });
+
+    return this.mapToDto(cancelled as PrismaInvoiceFull);
+  }
+
   // ── listInvoices ────────────────────────────────────────────────────────────
   async listInvoices(limit = 50): Promise<InvoiceDraft[]> {
     const invoices = await prisma.invoice.findMany({
