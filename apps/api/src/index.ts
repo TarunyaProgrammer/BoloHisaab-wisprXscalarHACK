@@ -13,7 +13,18 @@ const intentService = createIntentService();
 
 app.use(
   cors({
-    origin: ['http://localhost:5173', 'http://localhost:80', 'http://localhost'],
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        origin.startsWith('http://localhost') ||
+        origin.endsWith('.vercel.app') ||
+        (process.env.CORS_ORIGIN && origin === process.env.CORS_ORIGIN)
+      ) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
     credentials: true,
   }),
 );
@@ -46,7 +57,11 @@ app.use((err: HttpError, _req: Request, res: Response, _next: NextFunction) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`🚀 BoloHisaab API running on port ${port}`);
-  console.log(`🤖 Intent mode: ${intentService.mode}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`BoloHisaab API running on port ${port}`);
+    console.log(`Intent mode: ${intentService.mode}`);
+  });
+}
+
+export default app;

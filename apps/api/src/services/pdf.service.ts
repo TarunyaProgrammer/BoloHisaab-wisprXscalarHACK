@@ -23,15 +23,21 @@ function formatDate(isoString: string): string {
   return `${dd}/${mm}/${yyyy}`;
 }
 
+export function getUploadsDir(): string {
+  return process.env.VERCEL
+    ? '/tmp/uploads/invoices'
+    : path.join(process.cwd(), 'uploads', 'invoices');
+}
+
 export function getPdfPath(invoiceId: string): string {
-  return path.join(process.cwd(), 'uploads', 'invoices', `${invoiceId}.pdf`);
+  return path.join(getUploadsDir(), `${invoiceId}.pdf`);
 }
 
 // ── PDF Generation ─────────────────────────────────────────────────────────────
 
 export async function generateInvoicePdf(invoice: InvoiceDraft): Promise<Buffer> {
   // Ensure uploads directory exists
-  const uploadsDir = path.join(process.cwd(), 'uploads', 'invoices');
+  const uploadsDir = getUploadsDir();
   fs.mkdirSync(uploadsDir, { recursive: true });
 
   const pdfDoc = await PDFDocument.create();

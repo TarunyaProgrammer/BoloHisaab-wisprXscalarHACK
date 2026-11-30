@@ -3,7 +3,7 @@ import path from 'node:path';
 import { Router } from 'express';
 import { z } from 'zod';
 import { InvoiceService } from '../services/invoice.service.ts';
-import { getPdfPath } from '../services/pdf.service.ts';
+import { generateInvoicePdf, getPdfPath, getUploadsDir } from '../services/pdf.service.ts';
 import type { ApiResponse, InvoiceDraft } from '../../../../packages/shared/src/index.ts';
 
 const router = Router();
@@ -80,7 +80,7 @@ router.get('/:id/pdf', async (req, res, next) => {
       return;
     }
 
-    const expectedDir = path.resolve(process.cwd(), 'uploads', 'invoices');
+    const expectedDir = path.resolve(getUploadsDir());
     const pdfPath = path.resolve(getPdfPath(invoice.id));
     if (!pdfPath.startsWith(expectedDir + path.sep)) {
       res.status(400).json({ error: 'Invalid invoice id' } satisfies ApiResponse<never>);
@@ -88,8 +88,12 @@ router.get('/:id/pdf', async (req, res, next) => {
     }
 
     if (!fs.existsSync(pdfPath)) {
-      res.status(404).json({ error: 'PDF not generated yet' } satisfies ApiResponse<never>);
-      return;
+      if (invoice.status !== 'CONFIRMED') {
+        res.status(404).json({ error: 'PDF not generated yet' } satisfies ApiResponse<never>);
+        return;
+      }
+      // On serverless (e.g. Vercel /tmp), regenerate confirmed invoice PDF on demand
+      await generateInvoicePdf(invoice);
     }
 
     res.setHeader('Content-Type', 'application/pdf');
