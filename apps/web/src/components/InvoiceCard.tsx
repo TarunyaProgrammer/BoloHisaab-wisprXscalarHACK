@@ -1,5 +1,5 @@
 import type { InvoiceDraft } from '@shared/index';
-import { StatusBadge } from './StatusBadge';
+import { PaymentStatusBadge, StatusBadge } from './StatusBadge';
 import { IconDownload } from './Icons';
 
 interface InvoiceCardProps {
@@ -17,7 +17,7 @@ export function InvoiceCard({
 }: InvoiceCardProps) {
   return (
     <div
-      style={{ animationDelay: `${Math.min(index * 45, 300)}ms` }}
+      style={{ animationDelay: `${Math.min(index * 40, 280)}ms` }}
       onClick={onInspect}
       role={onInspect ? 'button' : undefined}
       tabIndex={onInspect ? 0 : undefined}
@@ -35,12 +35,16 @@ export function InvoiceCard({
         onInspect ? 'cursor-pointer' : ''
       }`}
     >
-      <div className="min-w-[190px]">
-        <div className="flex items-center gap-2.5">
+      <div className="min-w-[200px]">
+        <div className="flex flex-wrap items-center gap-2">
           <h4 className="text-sm font-semibold text-[var(--text-primary)]">
             {invoice.customer.name}
           </h4>
-          <StatusBadge status={invoice.status} />
+          {invoice.status === 'CONFIRMED' ? (
+            <PaymentStatusBadge status={invoice.payment_status} />
+          ) : (
+            <StatusBadge status={invoice.status} />
+          )}
         </div>
         <div className="mt-1 flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
           <span className="font-mono-nums text-[var(--text-muted)]">
@@ -66,7 +70,11 @@ export function InvoiceCard({
           <div className="font-mono-nums text-base font-semibold text-[var(--text-primary)]">
             ₹{invoice.total.toLocaleString('en-IN')}
           </div>
-          <div className="text-[11px] text-[var(--text-muted)]">incl. 18% GST</div>
+          <div className="text-[11px] text-[var(--text-muted)]">
+            {invoice.status === 'CONFIRMED' && invoice.balance_due > 0
+              ? `Due ₹${invoice.balance_due.toLocaleString('en-IN')}`
+              : 'incl. 18% GST'}
+          </div>
         </div>
         {invoice.status === 'CONFIRMED' && (
           <button

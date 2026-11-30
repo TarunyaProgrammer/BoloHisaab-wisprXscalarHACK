@@ -3,7 +3,11 @@ import type {
   ConversationContext,
   InvoiceDraft,
   Customer,
+  CustomerSummary,
   Product,
+  PaymentRecord,
+  PaymentMethod,
+  BusinessSettings,
   ApiResponse,
   CreateDraftBody,
 } from '@shared/index';
@@ -29,9 +33,49 @@ export const api = {
       body: JSON.stringify({ text, context }),
     }),
 
-  getCustomers: () => request<Customer[]>('/api/customers'),
+  getCustomers: () => request<CustomerSummary[]>('/api/customers'),
+
+  createCustomer: (body: {
+    name: string;
+    phone?: string | null;
+    address?: string | null;
+    gstin?: string | null;
+  }) =>
+    request<Customer>('/api/customers', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
 
   getProducts: () => request<Product[]>('/api/products'),
+
+  createProduct: (body: {
+    name: string;
+    sku?: string | null;
+    description?: string | null;
+    unit_price: number;
+    unit: string;
+    tax_rate?: number;
+  }) =>
+    request<Product>('/api/products', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  updateProduct: (
+    id: string,
+    body: Partial<{
+      name: string;
+      sku: string | null;
+      description: string | null;
+      unit_price: number;
+      unit: string;
+      tax_rate: number;
+    }>,
+  ) =>
+    request<Product>(`/api/products/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    }),
 
   createDraft: (body: CreateDraftBody) =>
     request<InvoiceDraft>('/api/invoices/draft', {
@@ -43,6 +87,33 @@ export const api = {
     request<InvoiceDraft>(`/api/invoices/confirm/${id}`, { method: 'POST' }),
 
   listInvoices: () => request<InvoiceDraft[]>('/api/invoices'),
+
+  listPayments: () => request<PaymentRecord[]>('/api/payments'),
+
+  recordPayment: (body: {
+    invoice_id: string;
+    amount: number;
+    method: PaymentMethod;
+    reference?: string;
+  }) =>
+    request<PaymentRecord>('/api/payments', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  getSettings: () => request<BusinessSettings>('/api/settings'),
+
+  updateSettings: (body: {
+    name: string;
+    address?: string | null;
+    gstin?: string | null;
+    default_tax_rate: number;
+    voice_lang: string;
+  }) =>
+    request<BusinessSettings>('/api/settings', {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
 
   pdfUrl: (id: string) => `${BASE}/api/invoices/${id}/pdf`,
 };
