@@ -154,78 +154,74 @@ export function Landing() {
 
   return (
     <div ref={rootRef} className="min-h-screen bg-[#FFFFFF] text-[var(--text-primary)] overflow-x-hidden">
-      {/* Finyon-Inspired Split Asymmetric Hero */}
-      <div className="mx-auto max-w-[1360px] p-3 sm:p-5 lg:p-6">
-        <section className="relative grid grid-cols-1 lg:grid-cols-12 rounded-[28px] bg-[#FFFFFF] border border-[var(--border-hairline)] overflow-visible">
-          {/* Left Cobalt-Blue Gradient Stage + 3D Transparent Phone */}
-          <div
-            className="relative lg:col-span-6 rounded-[24px] p-6 sm:p-8 flex flex-col justify-between min-h-[440px] lg:min-h-[600px] overflow-visible"
-            style={{
-              background:
-                'linear-gradient(155deg, #EFF6FF 0%, #60A5FA 34%, #2563EB 72%, #1E40AF 100%)',
-            }}
-          >
-            {/* Brand Logo top-left on hero panel */}
-            <div className="relative z-20 flex items-center justify-between">
-              <div className="rounded-xl bg-white/90 backdrop-blur-md px-3.5 py-2 shadow-sm">
-                <BrandLogo />
-              </div>
+      {/* Seamless Full-Bleed Hero (3D phone integrated into background, no separate box) */}
+      <section className="relative w-full overflow-hidden border-b border-[var(--border-hairline)]">
+        {/* Unified full-bleed background gradient blending cobalt blue into clean white */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden lg:block"
+          style={{
+            background:
+              'linear-gradient(108deg, #1E40AF 0%, #2563EB 22%, #60A5FA 39%, #E0EEFF 51%, #FFFFFF 64%, #FFFFFF 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 lg:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, #1E40AF 0%, #2563EB 26%, #93C5FD 48%, #FFFFFF 64%, #FFFFFF 100%)',
+          }}
+        />
 
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 px-3 py-1 text-[11px] font-medium text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
-                Hindi · Hinglish Ready
+        {/* Top Navigation Bar integrated over the unified hero */}
+        <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <div className="rounded-xl bg-white/90 backdrop-blur-md px-3.5 py-2 shadow-sm">
+            <BrandLogo />
+          </div>
+
+          <nav className="flex flex-wrap items-center gap-5 text-xs font-medium text-[var(--text-secondary)]">
+            <a href="#why" className="hidden sm:inline hover:text-[var(--text-primary)] transition">
+              Why Us
+            </a>
+            <a href="#stories" className="hidden sm:inline hover:text-[var(--text-primary)] transition">
+              Shopkeepers
+            </a>
+            <a href="#pricing" className="hidden sm:inline hover:text-[var(--text-primary)] transition">
+              Pricing
+            </a>
+            <Link
+              to="/login"
+              className="rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2B2B2B] active:scale-[0.98]"
+            >
+              View Demo
+            </Link>
+          </nav>
+        </header>
+
+        {/* Hero Content Grid */}
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-12 items-center gap-8 px-6 pt-4 pb-16 lg:pb-20">
+          {/* Left: 3D Transparent Phone floating directly on the hero background */}
+          <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
+            <img
+              src="/images/hero-3d-phone.png"
+              alt="BoloHisaab 3D Voice Invoicing Interface"
+              className="hero-float-phone w-full max-w-[440px] object-contain drop-shadow-[0_32px_56px_rgba(15,23,42,0.28)] select-none"
+            />
+            <div className="mt-2 inline-flex items-center gap-3 rounded-full bg-white/20 backdrop-blur-md border border-white/30 px-4 py-2 text-white shadow-sm">
+              <Mic className="h-3.5 w-3.5" />
+              <span className="text-xs font-medium">
+                “Paanch ceiling fan ka bill bana do”
               </span>
-            </div>
-
-            {/* 3D Floating Transparent Smartphone & Tokens breaking out right edge */}
-            <div className="relative z-10 my-auto flex items-center justify-center lg:translate-x-8 py-4">
-              <img
-                src="/images/hero-3d-phone.png"
-                alt="BoloHisaab 3D Voice Invoicing Interface"
-                className="hero-float-phone w-full max-w-[430px] object-contain drop-shadow-[0_28px_48px_rgba(15,23,42,0.28)] select-none"
-              />
-            </div>
-
-            {/* Floating Voice Pill at bottom of blue stage */}
-            <div className="relative z-20 flex items-center justify-between rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 px-4 py-3 text-white">
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[var(--brand)]">
-                  <Mic className="h-4 w-4" />
-                </div>
-                <div className="text-xs">
-                  <div className="font-semibold">“Paanch ceiling fan ka bill bana do”</div>
-                  <div className="text-[11px] text-white/80">Auto-calculates 18% GST &amp; PDF</div>
-                </div>
-              </div>
-              <span className="font-mono-nums text-xs font-bold bg-white/20 px-2.5 py-1 rounded-full">
+              <span className="font-mono-nums text-xs font-bold bg-white/25 px-2 py-0.5 rounded-full">
                 ₹11,800
               </span>
             </div>
           </div>
 
-          {/* Right Clean White Editorial Column */}
-          <div className="lg:col-span-6 flex flex-col justify-between p-6 sm:p-10 lg:pl-14">
-            {/* Minimal Top-Right Pill Nav (Finyon style) */}
-            <header className="flex flex-wrap items-center justify-end gap-5 text-xs font-medium text-[var(--text-secondary)]">
-              <a href="#why" className="hover:text-[var(--text-primary)] transition">
-                Why Us
-              </a>
-              <a href="#stories" className="hover:text-[var(--text-primary)] transition">
-                Shopkeepers
-              </a>
-              <a href="#pricing" className="hover:text-[var(--text-primary)] transition">
-                Pricing
-              </a>
-              <Link
-                to="/login"
-                className="rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2B2B2B] active:scale-[0.98]"
-              >
-                View Demo
-              </Link>
-            </header>
-
-            {/* Headline + Persuasive Copy */}
-            <div className="my-auto py-10 space-y-6">
+          {/* Right: Editorial Headline, Persuasive Copy & KPIs */}
+          <div className="lg:col-span-6 flex flex-col justify-center lg:pl-8 space-y-6">
+            <div className="my-auto space-y-6">
               <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-[var(--pastel-sand-bdr)] bg-[var(--pastel-sand-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--pastel-sand-text)]">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Stop losing ₹18,000+/yr to forgotten udhaar &amp; manual errors</span>
@@ -303,8 +299,8 @@ export function Landing() {
               </div>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       {/* Interactive "Hear & Feel It" Voice Simulator Strip */}
       <section className="mx-auto max-w-6xl px-6 py-16">
