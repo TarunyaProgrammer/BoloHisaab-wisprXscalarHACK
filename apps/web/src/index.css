@@ -1,44 +1,69 @@
 /* ============================================================
-   BoloHisaab — Global Styles
+   BoloHisaab — Editorial Minimalist Design System
+   Warm Monochrome + Spot Pastels + Cobalt Primary Action
    ============================================================ */
-
-/* 1. Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* 2. CSS Custom Properties */
 :root {
-  --bg-base:     hsl(222, 20%, 7%);
-  --bg-elevated: hsl(222, 18%, 11%);
-  --bg-card:     hsl(222, 16%, 14%);
-  --bg-input:    hsl(222, 14%, 17%);
+  /* Surfaces */
+  --bg-base:     #F8F8F6;
+  --bg-elevated: #FFFFFF;
+  --bg-card:     #FFFFFF;
+  --bg-subtle:   #F3F2EE;
+  --bg-input:    #FFFFFF;
 
-  --brand:       hsl(36, 95%, 55%);
-  --brand-dim:   hsl(36, 70%, 42%);
-  --brand-glow:  hsl(36, 100%, 65%);
+  /* Borders */
+  --border-hairline: #EAEAEA;
+  --border-strong:   #D4D4D0;
 
-  --success:     hsl(142, 60%, 48%);
-  --warning:     hsl(45, 92%, 55%);
-  --error:       hsl(0, 72%, 55%);
+  /* Brand & Primary Action (inspired by reference cobalt + charcoal ink) */
+  --brand:       #2563EB;
+  --brand-hover: #1D4ED8;
+  --brand-tint:  #EFF6FF;
+  --ink-solid:   #111111;
+  --ink-hover:   #2B2B2B;
 
-  --text-primary:   hsl(222, 15%, 92%);
-  --text-secondary: hsl(222, 10%, 60%);
-  --text-muted:     hsl(222, 8%, 40%);
+  /* Semantic Muted Pastels (minimalist-ui + WCAG AA contrast) */
+  --pastel-green-bg:   #EDF3EC;
+  --pastel-green-text: #275D2B;
+  --pastel-green-bdr:  #D3E4D1;
 
-  --mic-idle:       hsl(222, 10%, 40%);
-  --mic-listening:  hsl(0, 80%, 60%);
-  --mic-processing: hsl(36, 95%, 55%);
-  --mic-speaking:   hsl(210, 80%, 60%);
+  --pastel-sand-bg:    #FBF3DB;
+  --pastel-sand-text:  #8A5A00;
+  --pastel-sand-bdr:   #EFE0B4;
+
+  --pastel-blue-bg:    #E1F3FE;
+  --pastel-blue-text:  #1B5E8A;
+  --pastel-blue-bdr:   #BDE3FA;
+
+  --pastel-red-bg:     #FDEBEC;
+  --pastel-red-text:   #9F2F2D;
+  --pastel-red-bdr:    #F7CCCF;
+
+  /* Semantic shortcuts */
+  --success:     #275D2B;
+  --warning:     #8A5A00;
+  --error:       #9F2F2D;
+
+  /* Text */
+  --text-primary:   #111111;
+  --text-secondary: #5C5B57;
+  --text-muted:     #8A8985;
+
+  /* Mic states */
+  --mic-idle:       #111111;
+  --mic-listening:  #DC2626;
+  --mic-processing: #D97706;
+  --mic-speaking:   #2563EB;
 
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
 }
 
-/* 3. Global Reset */
 *,
 *::before,
 *::after {
@@ -47,7 +72,6 @@
   padding: 0;
 }
 
-/* 4. Body defaults */
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -57,13 +81,26 @@ html {
 body {
   background-color: var(--bg-base);
   color: var(--text-primary);
-  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  font-size: 15px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
   line-height: 1.6;
   min-height: 100dvh;
 }
 
-/* Scrollbar styling */
+/* Editorial Serif for brand & display headings */
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Tabular Monospace for numbers, currency, invoice IDs */
+.font-mono-nums {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -72,74 +109,142 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(222, 14%, 25%);
+  background: #DCDCD8;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(222, 14%, 35%);
+  background: #BCBCB6;
 }
 
-/* 5. Keyframe animations */
+/* ============================================================
+   Animations: Voice Mic, Staggered Reveals & Dialog Open/Close
+   ============================================================ */
+
 @keyframes mic-pulse {
-  0%, 100% { box-shadow: 0 0 0 0px hsl(0 80% 60% / 0.6); }
-  50%       { box-shadow: 0 0 0 20px hsl(0 80% 60% / 0); }
-}
-
-@keyframes mic-spin {
-  to { transform: rotate(360deg); }
+  0%, 100% { box-shadow: 0 0 0 0px rgba(220, 38, 38, 0.35); }
+  50%       { box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
 }
 
 @keyframes mic-breathe {
-  0%, 100% { box-shadow: 0 0 0 0px hsl(210 80% 60% / 0.5); }
-  50%       { box-shadow: 0 0 0 16px hsl(210 80% 60% / 0); }
+  0%, 100% { box-shadow: 0 0 0 0px rgba(37, 99, 235, 0.32); }
+  50%       { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+}
+
+.mic-listening {
+  animation: mic-pulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.mic-speaking {
+  animation: mic-breathe 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slideInRight {
-  from { opacity: 0; transform: translateX(24px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
 }
 
+/* Dialog Open & Close Keyframes */
+@keyframes dialogBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dialogBackdropOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes dialogPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dialogPanelOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.animate-dialog-backdrop-in {
+  animation: dialogBackdropIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dialog-backdrop-out {
+  animation: dialogBackdropOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.animate-dialog-panel-in {
+  animation: dialogPanelIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dialog-panel-out {
+  animation: dialogPanelOut 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Skeleton shimmer */
 @keyframes shimmer {
   0%   { background-position: -200% center; }
   100% { background-position: 200% center; }
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes pulse-ring {
-  0%   { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-/* 6. Utility classes */
-.font-mono-nums {
-  font-family: 'Space Grotesk', ui-monospace, monospace;
-}
-
-.animate-fade-slide-up {
-  animation: fadeSlideUp 0.25s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.2s ease-out forwards;
-}
-
 .animate-shimmer {
   background: linear-gradient(
     90deg,
-    hsl(222, 16%, 14%) 0%,
-    hsl(222, 16%, 20%) 50%,
-    hsl(222, 16%, 14%) 100%
+    #F3F2EE 0%,
+    #EAE9E4 50%,
+    #F3F2EE 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
+}
+
+/* Card subtle hover */
+.editorial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  transition: border-color 180ms ease, box-shadow 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 /* Focus ring */
@@ -150,16 +255,6 @@ body {
 
 /* Selection */
 ::selection {
-  background-color: hsl(36, 95%, 55%, 0.3);
+  background-color: rgba(37, 99, 235, 0.14);
   color: var(--text-primary);
-}
-
-/* Link defaults */
-a {
-  color: var(--brand);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-a:hover {
-  color: var(--brand-glow);
 }
