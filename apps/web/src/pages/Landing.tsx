@@ -272,12 +272,12 @@ export function Landing() {
           </div>
         </div>
 
-        {/* Hero Bottom Community Strip */}
-        <div className="relative z-10 w-full px-4 pt-4 flex justify-center">
+        {/* Hero Bottom Community Strip — exact 100vw flush to bottom */}
+        <div className="relative z-10 w-screen pt-2 leading-none">
           <img
             src="/images/hero-bottom.png"
             alt="Indian builders, shopkeepers, and voices"
-            className="w-[592vw] max-w-[1440px] h-auto object-contain object-bottom select-none"
+            className="block w-screen max-w-none h-auto object-cover object-bottom select-none"
           />
         </div>
       </section>
