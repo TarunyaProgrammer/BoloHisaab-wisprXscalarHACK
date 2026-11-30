@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useConversation } from '../hooks/useConversation';
 import { MicButton } from '../components/MicButton';
 import { ConversationTranscript } from '../components/ConversationTranscript';
@@ -24,6 +25,7 @@ export function VoiceInvoice() {
   } = useConversation();
 
   const [discardDialogOpen, setDiscardDialogOpen] = useState(false);
+  const [transcriptOpen, setTranscriptOpen] = useState(false);
 
   const handleMicPress = () => {
     if (isListening) {
@@ -42,33 +44,124 @@ export function VoiceInvoice() {
   const inputDisabled =
     uiState === 'PROCESSING' || uiState === 'SAVING' || isSpeaking;
 
+  const effectiveState = isSpeaking ? 'SPEAKING' : uiState;
+
+  const statusMeta: Record<string, { dot: string; text: string }> = {
+    IDLE: { dot: 'bg-[#16A34A]', text: 'Ready to listen' },
+    LISTENING: { dot: 'bg-[#DC2626]', text: 'Listening...' },
+    PROCESSING: { dot: 'bg-[#D97706]', text: 'Understanding...' },
+    AWAITING_CLARIFICATION: { dot: 'bg-[#2563EB]', text: 'Waiting for reply' },
+    READY_FOR_CONFIRMATION: { dot: 'bg-[#16A34A]', text: 'Draft ready' },
+    SAVING: { dot: 'bg-[#D97706]', text: 'Saving invoice...' },
+    SPEAKING: { dot: 'bg-[#2563EB]', text: 'Speaking...' },
+    INVOICE_CREATED: { dot: 'bg-[#16A34A]', text: 'Invoice confirmed' },
+    ERROR: { dot: 'bg-[#DC2626]', text: 'Try again' },
+  };
+
+  const currentStatus = statusMeta[effectiveState] ?? statusMeta.IDLE;
+  const lastUserTurn = [...turns].reverse().find((t) => t.role === 'user');
+  const lastAssistantTurn = [...turns].reverse().find((t) => t.role === 'assistant');
+
+  const headline =
+    effectiveState === 'LISTENING'
+      ? lastUserTurn?.text || 'Listening to you'
+      : lastAssistantTurn?.text ||
+        lastUserTurn?.text ||
+        'Create an Invoice';
+
+  const subline =
+    effectiveState === 'LISTENING'
+      ? 'Speak customer name and items'
+      : effectiveState === 'PROCESSING'
+        ? 'Extracting customer & quantities'
+        : lastUserTurn && lastAssistantTurn
+          ? `You said: "${lastUserTurn.text}"`
+          : 'Gupta Enterprises ke liye paanch ceiling fan';
+
   return (
     <div className="flex h-full min-h-[calc(100vh-2rem)] flex-col lg:flex-row gap-6 p-5 md:p-8 max-w-6xl mx-auto">
-      {/* Left column: conversation + mic */}
-      <div className="flex flex-1 flex-col editorial-card overflow-hidden min-h-[520px]">
-        <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-3.5 bg-[var(--bg-card)]">
-          <div>
-            <div className="text-[11px] text-[var(--text-muted)]">
-              Workspace <span className="mx-1">/</span> Voice Assistant
-            </div>
-            <h1 className="font-editorial text-2xl text-[var(--text-primary)] mt-0.5">
-              Voice Invoice Studio
-            </h1>
+      {/* Left column: Serene Centered Voice Stage (matching reference layout) */}
+      <div className="flex flex-1 flex-col justify-between editorial-card overflow-hidden min-h-[580px] bg-[var(--bg-card)]">
+        {/* Top Bar: Back | • Status... | Mode + Transcript */}
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-hairline)]">
+          <Link
+            to="/dashboard"
+            aria-label="Back to Dashboard"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-base)] text-[var(--text-primary)] transition hover:bg-[var(--bg-subtle)] active:scale-95"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+          </Link>
+
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-primary)]">
+            <span className={`h-2 w-2 rounded-full ${currentStatus.dot}`} />
+            <span>{currentStatus.text}</span>
           </div>
-          <ModeIndicator mode={apiMode} />
+
+          <div className="flex items-center gap-2">
+            <ModeIndicator mode={apiMode} />
+            <button
+              type="button"
+              onClick={() => setTranscriptOpen(true)}
+              aria-label="Open conversation transcript"
+              title="View full transcript"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-base)] text-[var(--text-secondary)] transition hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] active:scale-95"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="6" cy="12" r="1.5" />
+                <circle cx="12" cy="12" r="1.5" />
+                <circle cx="18" cy="12" r="1.5" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <ConversationTranscript turns={turns} />
+        {/* Center Stage: Live Phrase + Animated Orb + Floating Pill Dock */}
+        <div className="flex flex-1 flex-col items-center justify-center px-6 py-6 text-center">
+          <div className="max-w-md space-y-2 mb-4">
+            <h1 className="font-editorial text-3xl sm:text-4xl text-[var(--text-primary)] leading-tight">
+              {headline}
+            </h1>
+            <div className="flex items-center justify-center gap-2 text-sm text-[var(--text-secondary)]">
+              <span>{subline}</span>
+              {(effectiveState === 'LISTENING' || effectiveState === 'PROCESSING') && (
+                <span className="inline-flex items-center gap-1" aria-hidden="true">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] voice-dot" />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] voice-dot"
+                    style={{ animationDelay: '160ms' }}
+                  />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] voice-dot"
+                    style={{ animationDelay: '320ms' }}
+                  />
+                </span>
+              )}
+            </div>
+          </div>
 
-        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-card)] px-5 py-5 flex flex-col items-center gap-4">
           <MicButton
             state={uiState}
             isSpeaking={isSpeaking}
             onPress={handleMicPress}
+            hasDraft={draft !== null}
+            onDiscard={() => {
+              if (draft) {
+                setDiscardDialogOpen(true);
+              } else {
+                cancelInvoice();
+              }
+            }}
+            onReset={cancelInvoice}
           />
+        </div>
+
+        {/* Bottom Text Fallback Bar */}
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-base)]/60 px-5 py-3.5 space-y-2">
           {!sttSupported && (
-            <p className="rounded-full border border-[var(--pastel-sand-bdr)] bg-[var(--pastel-sand-bg)] px-3 py-1 text-[11px] font-medium text-[var(--pastel-sand-text)]">
-              Browser voice input unavailable — use text input below
+            <p className="text-center text-[11px] font-medium text-[var(--pastel-sand-text)]">
+              Browser voice input unavailable — type your request below
             </p>
           )}
           <FallbackTextInput onSubmit={submitText} disabled={inputDisabled} />
@@ -101,6 +194,19 @@ export function VoiceInvoice() {
         )}
       </div>
 
+      {/* Animated Conversation Transcript Dialog */}
+      <Dialog
+        open={transcriptOpen}
+        onClose={() => setTranscriptOpen(false)}
+        title="Conversation Transcript"
+        subtitle="Full voice & text history for this session"
+        maxWidth="max-w-lg"
+      >
+        <div className="h-80 flex flex-col rounded-[var(--radius-md)] border border-[var(--border-hairline)] overflow-hidden">
+          <ConversationTranscript turns={turns} />
+        </div>
+      </Dialog>
+
       {/* Animated Discard Confirmation Dialog */}
       <Dialog
         open={discardDialogOpen}
@@ -111,7 +217,7 @@ export function VoiceInvoice() {
       >
         <div className="space-y-4">
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            Your conversation transcript will remain visible, and the current draft for{' '}
+            The current draft for{' '}
             <span className="font-semibold text-[var(--text-primary)]">
               {draft?.customer.name ?? 'this customer'}
             </span>{' '}

@@ -1,13 +1,23 @@
 import type { ConversationState } from '@shared/index';
-import { IconCheck, IconMic, IconVolume } from './Icons';
+import { IconCheck, IconClose, IconMic, IconRefresh } from './Icons';
 
 interface MicButtonProps {
   state: ConversationState;
   isSpeaking?: boolean;
   onPress: () => void;
+  onDiscard?: () => void;
+  onReset?: () => void;
+  hasDraft?: boolean;
 }
 
-export function MicButton({ state, isSpeaking = false, onPress }: MicButtonProps) {
+export function MicButton({
+  state,
+  isSpeaking = false,
+  onPress,
+  onDiscard,
+  onReset,
+  hasDraft = false,
+}: MicButtonProps) {
   const effectiveState = isSpeaking ? 'SPEAKING' : state;
 
   const isDisabled =
@@ -15,107 +25,163 @@ export function MicButton({ state, isSpeaking = false, onPress }: MicButtonProps
     effectiveState === 'SAVING' ||
     effectiveState === 'SPEAKING';
 
-  const config: Record<
+  const isActiveWave =
+    effectiveState === 'LISTENING' ||
+    effectiveState === 'SPEAKING' ||
+    effectiveState === 'PROCESSING' ||
+    effectiveState === 'SAVING';
+
+  const orbTheme: Record<
     string,
-    { bg: string; ringClass: string; label: string; aria: string }
+    {
+      orbBg: string;
+      auraBg: string;
+      ringClass: string;
+      aria: string;
+    }
   > = {
     IDLE: {
-      bg: 'var(--mic-idle)',
+      orbBg: 'var(--brand)',
+      auraBg: 'var(--pastel-blue-bg)',
       ringClass: '',
-      label: 'Tap to speak in Hindi or Hinglish',
       aria: 'Start voice input',
     },
     LISTENING: {
-      bg: 'var(--mic-listening)',
+      orbBg: 'var(--mic-listening)',
+      auraBg: 'var(--pastel-red-bg)',
       ringClass: 'mic-listening',
-      label: 'Listening... tap to stop',
       aria: 'Listening, tap to stop',
     },
     PROCESSING: {
-      bg: 'var(--mic-processing)',
+      orbBg: 'var(--mic-processing)',
+      auraBg: 'var(--pastel-sand-bg)',
       ringClass: '',
-      label: 'Understanding your request...',
       aria: 'Processing speech',
     },
     AWAITING_CLARIFICATION: {
-      bg: 'var(--brand)',
-      ringClass: '',
-      label: 'Tap to reply',
-      aria: 'Tap to answer clarification',
+      orbBg: 'var(--brand)',
+      auraBg: 'var(--pastel-blue-bg)',
+      ringClass: 'mic-speaking',
+      aria: 'Tap to reply',
     },
     READY_FOR_CONFIRMATION: {
-      bg: 'var(--success)',
+      orbBg: 'var(--success)',
+      auraBg: 'var(--pastel-green-bg)',
       ringClass: '',
-      label: 'Say "Confirm" or tap button on right',
-      aria: 'Speak to confirm invoice',
+      aria: 'Tap to confirm by voice',
     },
     SAVING: {
-      bg: 'var(--mic-processing)',
+      orbBg: 'var(--mic-processing)',
+      auraBg: 'var(--pastel-sand-bg)',
       ringClass: '',
-      label: 'Finalizing tax invoice...',
       aria: 'Saving invoice',
     },
     SPEAKING: {
-      bg: 'var(--mic-speaking)',
+      orbBg: 'var(--mic-speaking)',
+      auraBg: 'var(--pastel-blue-bg)',
       ringClass: 'mic-speaking',
-      label: 'Speaking response...',
       aria: 'Speaking response',
     },
     INVOICE_CREATED: {
-      bg: 'var(--success)',
+      orbBg: 'var(--success)',
+      auraBg: 'var(--pastel-green-bg)',
       ringClass: '',
-      label: 'Invoice created. Tap for another',
       aria: 'Invoice created, tap to start another',
     },
     ERROR: {
-      bg: 'var(--pastel-red-text)',
+      orbBg: 'var(--pastel-red-text)',
+      auraBg: 'var(--pastel-red-bg)',
       ringClass: '',
-      label: 'Could not catch that. Tap to retry',
       aria: 'Error, tap to speak again',
     },
   };
 
-  const current = config[effectiveState] ?? config.IDLE;
+  const theme = orbTheme[effectiveState] ?? orbTheme.IDLE;
+
+  const waveHeights = [14, 24, 38, 26, 16];
+  const waveDelays = ['0ms', '140ms', '280ms', '180ms', '80ms'];
 
   return (
-    <div className="flex flex-col items-center gap-2.5 select-none">
-      <div className={`relative flex items-center justify-center rounded-full ${current.ringClass}`}>
+    <div className="flex flex-col items-center gap-7 select-none w-full">
+      {/* Centerpiece Ambient Voice Orb */}
+      <div className="relative flex items-center justify-center py-4">
+        {/* Soft radial pastel aura using defined pastel tokens */}
+        <div
+          aria-hidden="true"
+          style={{ backgroundColor: theme.auraBg }}
+          className={`absolute h-52 w-52 rounded-full blur-2xl transition-all duration-500 ${
+            isActiveWave ? 'scale-110 opacity-95' : 'scale-95 opacity-75'
+          }`}
+        />
+
         <button
           type="button"
           onClick={onPress}
           disabled={isDisabled}
-          aria-label={current.aria}
-          style={{ backgroundColor: current.bg }}
-          className="relative flex h-16 w-16 items-center justify-center rounded-full text-white transition-transform duration-150 hover:scale-[1.04] active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-80 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:ring-offset-2 focus:ring-offset-[var(--bg-card)]"
+          aria-label={theme.aria}
+          style={{ backgroundColor: theme.orbBg }}
+          className={`relative z-10 flex h-36 w-36 items-center justify-center rounded-full border border-white/40 text-white shadow-[0_12px_36px_rgba(0,0,0,0.10)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-90 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] focus:ring-offset-4 focus:ring-offset-[var(--bg-card)] ${theme.ringClass}`}
         >
-          {effectiveState === 'PROCESSING' || effectiveState === 'SAVING' ? (
-            <svg className="h-6 w-6 animate-spin" viewBox="0 0 24 24" fill="none">
-              <circle
-                className="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                strokeWidth="3"
-              />
-              <path
-                className="opacity-90"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"
-              />
-            </svg>
-          ) : effectiveState === 'SPEAKING' ? (
-            <IconVolume className="h-6 w-6" />
-          ) : effectiveState === 'INVOICE_CREATED' || effectiveState === 'READY_FOR_CONFIRMATION' ? (
-            <IconCheck className="h-6 w-6" />
+          {effectiveState === 'INVOICE_CREATED' ? (
+            <IconCheck className="h-12 w-12" />
           ) : (
-            <IconMic className="h-6 w-6" />
+            /* 5-Bar Waveform Equalizer inside the Orb */
+            <div className="flex items-center justify-center gap-1.5 h-12" aria-hidden="true">
+              {waveHeights.map((h, i) => (
+                <span
+                  key={i}
+                  style={{
+                    height: `${h}px`,
+                    animationDelay: waveDelays[i],
+                  }}
+                  className={`w-1.5 rounded-full bg-white/95 transition-all ${
+                    isActiveWave ? 'voice-wave-bar' : 'opacity-85'
+                  }`}
+                />
+              ))}
+            </div>
           )}
         </button>
       </div>
-      <span className="text-xs font-medium text-[var(--text-secondary)]">
-        {current.label}
-      </span>
+
+      {/* Floating 3-Action Pill Dock (Discard | Mic | Reset) */}
+      <div className="inline-flex items-center gap-3 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-card)] px-2.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
+        <button
+          type="button"
+          onClick={onDiscard}
+          disabled={!onDiscard || (!hasDraft && effectiveState === 'IDLE')}
+          aria-label="Discard draft"
+          title="Discard draft"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)] transition hover:bg-[var(--pastel-red-bg)] hover:text-[var(--pastel-red-text)] active:scale-95 disabled:opacity-35 disabled:pointer-events-none"
+        >
+          <IconClose className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onPress}
+          disabled={isDisabled}
+          aria-label={theme.aria}
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ink-solid)] text-white transition hover:bg-[var(--ink-hover)] active:scale-95 disabled:opacity-50"
+        >
+          {effectiveState === 'LISTENING' ? (
+            <span className="h-3.5 w-3.5 rounded-[3px] bg-white" />
+          ) : (
+            <IconMic className="h-4 w-4" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={onReset}
+          disabled={!onReset}
+          aria-label="Reset session"
+          title="New voice session"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)] transition hover:bg-[var(--bg-base)] hover:text-[var(--text-primary)] active:scale-95 disabled:opacity-35 disabled:pointer-events-none"
+        >
+          <IconRefresh className="h-4 w-4" />
+        </button>
+      </div>
     </div>
   );
 }
